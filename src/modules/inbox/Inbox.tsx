@@ -88,7 +88,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
             </div>
 
             <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)' }}>
                 <Link2 size={18} />
                 <strong>Redirect Tracking Links</strong>
               </div>
@@ -124,7 +124,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
             <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {report.dkimVendorsRanked.slice(0, 25).map(([domain, count]) => (
                 <div key={domain} style={{ background: '#1f1f1f', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: '6px', fontSize: '0.85rem' }}>
-                  <span style={{ color: '#38bdf8', fontWeight: 600 }}>{domain}</span>: <span style={{ color: 'var(--text-muted)' }}>{count} emails</span>
+                  <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{domain}</span>: <span style={{ color: 'var(--text-muted)' }}>{count} emails</span>
                 </div>
               ))}
             </div>

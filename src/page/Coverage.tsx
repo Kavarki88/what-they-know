@@ -28,7 +28,7 @@ export const Coverage: React.FC<CoverageProps> = ({ span, sourceCount, locationS
       fontSize: '0.8rem',
       color: 'var(--text-muted)'
     }}>
-      <Info size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+      <Info size={14} color="var(--accent)" style={{ flexShrink: 0 }} />
       <span>
         This covers <strong>{span}</strong> of your activity across {sourceCount} {sourceCount === 1 ? 'source' : 'sources'} — {locNote}.
       </span>

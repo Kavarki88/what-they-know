@@ -40,14 +40,14 @@ export const App: React.FC = () => {
     <div className="container" key={resetKey}>
       <header style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem' }}>
-            <Zap color="#38bdf8" size={28} />
-            <h1 style={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
-              <span className="hero-text">What They Know</span> <span style={{ color: 'var(--text-muted)', fontSize: '1.1rem', fontWeight: 500 }}>Local Privacy X-Ray</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem' }}>
+            <Zap color="var(--accent)" size={26} />
+            <h1 style={{ fontSize: 'clamp(1.7rem, 1.35rem + 1.1vw, 2.15rem)', fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>
+              Not Listening
             </h1>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
-            See what ad networks can figure out about you from your own data — worked out right here in your browser, never uploaded.
+          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', maxWidth: '54ch', lineHeight: 1.55, margin: 0 }}>
+            <strong style={{ color: 'var(--text)', fontWeight: 500 }}>Your phone isn’t listening.</strong> See what they already know about you — figured out right here in your browser, from your own data, never uploaded.
           </p>
         </div>
         <button className="btn btn-outline" onClick={handleClearAll} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
@@ -56,9 +56,9 @@ export const App: React.FC = () => {
         </button>
       </header>
 
-      <div style={{ background: 'rgba(34, 197, 94, 0.07)', border: '1px solid #166534', padding: '0.85rem 1.25rem', borderRadius: '12px', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.9rem', color: '#86efac' }}>
-        <Lock size={20} color="#4ade80" />
-        <span><strong>Nothing you drop here ever leaves this page.</strong> Everything is worked out on your own device. Refresh, and it's all gone.</span>
+      <div style={{ background: 'rgba(131, 190, 151, 0.06)', border: '1px solid rgba(131, 190, 151, 0.22)', padding: '0.85rem 1.25rem', borderRadius: '10px', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.9rem', color: '#a9cdb5' }}>
+        <Lock size={18} color="var(--identity)" />
+        <span><strong style={{ color: 'var(--text)', fontWeight: 500 }}>Nothing you drop here ever leaves this page.</strong> Everything is worked out on your own device. Refresh, and it’s all gone.</span>
       </div>
 
       <MirrorModule />
@@ -67,7 +67,7 @@ export const App: React.FC = () => {
 
       <footer style={{ textAlign: 'center', marginTop: '3rem', padding: '1.5rem 0', borderTop: '1px solid var(--border)', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem' }}>
-          <ShieldAlert size={16} color="#38bdf8" />
+          <ShieldAlert size={16} color="var(--accent)" />
           <span>No servers, no accounts, no tracking. Your data stays on your device.</span>
         </div>
         <div style={{ marginTop: '0.6rem', fontSize: '0.8rem' }}>
@@ -77,11 +77,11 @@ export const App: React.FC = () => {
             rel="noopener noreferrer"
             style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
           >
-            Free &amp; open-source — <span style={{ color: '#38bdf8', fontWeight: 600 }}>support this project →</span>
+            Free &amp; open-source — <span style={{ color: 'var(--accent)', fontWeight: 600 }}>support this project →</span>
           </a>
         </div>
-        <div style={{ marginTop: '0.5rem', fontSize: '0.72rem', color: 'var(--text-muted)', opacity: 0.7 }}>
-          Analyzed locally with What They Know v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'}
+        <div style={{ marginTop: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-faint)' }}>
+          Not Listening v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'} · notlistening.app
         </div>
       </footer>
     </div>

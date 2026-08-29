@@ -67,7 +67,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
       }}>
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#38bdf8', fontWeight: 700, fontSize: '1.1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--accent)', fontWeight: 700, fontSize: '1.1rem' }}>
             <MicOff size={22} />
             <span>Is My Phone Listening? (Ad Prediction Verdict)</span>
           </div>
@@ -204,7 +204,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
               type="checkbox"
               checked={includeSensitive}
               onChange={e => setIncludeSensitive(e.target.checked)}
-              style={{ width: '16px', height: '16px', accentColor: '#38bdf8', cursor: 'pointer' }}
+              style={{ width: '16px', height: '16px', accentColor: 'var(--accent)', cursor: 'pointer' }}
             />
             <span>Include Sensitive</span>
           </label>
@@ -218,7 +218,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
           padding: '1.25rem 1.5rem',
           marginBottom: '1.5rem'
         }}>
-          <h3 style={{ fontSize: '1.15rem', color: '#38bdf8', marginTop: 0, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <h3 style={{ fontSize: '1.15rem', color: 'var(--accent)', marginTop: 0, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Sparkles size={18} /> {verdict.headline}
           </h3>
 
@@ -230,7 +230,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
             {verdict.bullets.map((b, i) => (
               <div key={i} style={{ background: '#131209', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.3rem' }}>
-                  <strong style={{ fontSize: '0.95rem', color: '#f8fafc' }}>
+                  <strong style={{ fontSize: '0.95rem', color: 'var(--text)' }}>
                     {b.term} ({b.count} searches)
                   </strong>
                   <span style={{ fontSize: '0.72rem', background: '#0284c7', color: '#fff', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
@@ -247,7 +247,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
             ))}
           </div>
 
-          <p style={{ fontSize: '0.9rem', color: '#f8fafc', fontWeight: 600, lineHeight: '1.5', background: '#131209', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', margin: 0 }}>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text)', fontWeight: 600, lineHeight: '1.5', background: '#131209', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', margin: 0 }}>
             {verdict.conclusion}
           </p>
         </div>
@@ -255,7 +255,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
         {/* SCREENSHOT PROOF NUDGE */}
         <div style={{
           background: '#181818',
-          border: '1px dashed #38bdf8',
+          border: '1px dashed var(--accent)',
           borderRadius: '12px',
           padding: '0.85rem 1.1rem',
           marginBottom: '1.5rem',
@@ -265,7 +265,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
           fontSize: '0.82rem',
           color: '#e0f2fe'
         }}>
-          <Camera size={20} color="#38bdf8" style={{ flexShrink: 0 }} />
+          <Camera size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
           <div>
             <strong>Self-Validating Proof:</strong> Take a screenshot of this verdict right now. When these exact ads pop up on your Instagram, YouTube, or web feeds over the next few weeks, you'll know why!
           </div>
@@ -275,7 +275,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
         <div style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
             <div>
-              <strong style={{ fontSize: '0.95rem', color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <strong style={{ fontSize: '0.95rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Compass size={16} /> Portable AI Prompt (Output A — Time-Bucketed Raw Searches)
               </strong>
               <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0.15rem 0 0 0' }}>

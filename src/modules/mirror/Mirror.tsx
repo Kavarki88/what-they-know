@@ -35,17 +35,17 @@ export const MirrorModule: React.FC = () => {
   return (
     <div className="card" id="instant-mirror">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-        <Eye color="#38bdf8" size={24} />
+        <Eye color="var(--accent)" size={24} />
         <h2 style={{ fontSize: '1.25rem' }}>What This Page Already Knows About You</h2>
       </div>
       <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-        You haven't logged in or uploaded anything — but every website you open can already see a few things about you. The one that matters most: <strong style={{ color: '#f8fafc' }}>roughly where you are.</strong>
+        You haven't logged in or uploaded anything — but every website you open can already see a few things about you. The one that matters most: <strong style={{ color: 'var(--text)' }}>roughly where you are.</strong>
       </p>
 
       {/* PRIMARY: location / IP — the part a real person cares about */}
       {!ipData ? (
         <div style={{ background: '#131209', border: '1px solid var(--border)', borderRadius: '10px', padding: '1.25rem', textAlign: 'center' }}>
-          <MapPin size={28} color="#38bdf8" style={{ margin: '0 auto 0.5rem' }} />
+          <MapPin size={28} color="var(--accent)" style={{ margin: '0 auto 0.5rem' }} />
           <p style={{ fontSize: '0.95rem', color: '#e0f2fe', margin: '0 auto 0.85rem', maxWidth: '46ch' }}>
             From your connection alone — no login, no permission pop-up — a site can look up your location and internet provider. See what this page can find on you:
           </p>
@@ -56,11 +56,11 @@ export const MirrorModule: React.FC = () => {
         </div>
       ) : (
         <div style={{ background: 'rgba(56, 189, 248, 0.06)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '10px', padding: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>
             <MapPin size={15} /> This page just found you here
           </div>
           {place && (
-            <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#f8fafc', lineHeight: 1.1, marginBottom: '0.35rem' }}>{place}</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1, marginBottom: '0.35rem' }}>{place}</div>
           )}
           <p style={{ fontSize: '0.85rem', color: '#e0f2fe', margin: '0 0 0.9rem' }}>
             Your internet provider is <strong>{String(ipData.org || 'unknown').replace(/^AS\d+\s*/, '')}</strong>. Every site you open sees this before you type a single character — it's one of the ways ads follow you from device to device on the same home network.
@@ -73,7 +73,7 @@ export const MirrorModule: React.FC = () => {
             ] as [string, unknown][]).filter(([, v]) => v).map(([label, value]) => (
               <div key={label}>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>{label}</div>
-                <div style={{ fontSize: '0.88rem', color: '#f8fafc', fontWeight: 600, overflowWrap: 'anywhere' }}>{String(value)}</div>
+                <div style={{ fontSize: '0.88rem', color: 'var(--text)', fontWeight: 600, overflowWrap: 'anywhere' }}>{String(value)}</div>
               </div>
             ))}
           </div>
@@ -105,8 +105,8 @@ export const MirrorModule: React.FC = () => {
               <div>Graphics: <span style={{ color: '#fff' }}>{telemetry.gpuRenderer || 'WebGL masked'}</span></div>
             </div>
             <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              <div>Canvas signature: <code style={{ color: '#38bdf8' }}>{telemetry.canvasHash}</code></div>
-              <div>Audio signature: <code style={{ color: '#38bdf8' }}>{telemetry.audioHash}</code></div>
+              <div>Canvas signature: <code style={{ color: 'var(--accent)' }}>{telemetry.canvasHash}</code></div>
+              <div>Audio signature: <code style={{ color: 'var(--accent)' }}>{telemetry.audioHash}</code></div>
               <div>Platform: <span style={{ color: '#fff' }}>{telemetry.platform}</span></div>
               <div>Fonts detected: <span style={{ color: '#fff' }}>{telemetry.installedFonts.length}</span></div>
             </div>

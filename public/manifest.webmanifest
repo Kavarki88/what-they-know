@@ -1,0 +1,17 @@
+{
+  "name": "Not Listening",
+  "short_name": "Not Listening",
+  "description": "See what they already know about you — analyzed entirely in your browser from your own Google or Meta data export. Nothing is uploaded.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#0c0d10",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

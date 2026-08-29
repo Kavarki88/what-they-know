@@ -51,7 +51,7 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
       </p>
 
       {expanded && (
-        <div style={{ background: '#000000', padding: '0.75rem', borderRadius: '6px', fontSize: '0.75rem', color: '#9b9b9b', border: '1px solid var(--border)' }}>
+        <div style={{ background: '#000000', padding: '0.75rem', borderRadius: '6px', fontSize: '0.75rem', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
           <div style={{ fontWeight: 700, color: '#4ade80', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Lock size={12} /> Active Content-Security-Policy (enforced by the browser):
           </div>
@@ -77,11 +77,11 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
         onClick={() => setLegalExpanded(!legalExpanded)}
         style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#9b9b9b', fontWeight: 700, fontSize: '0.9rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.9rem' }}>
           <Scale size={18} />
           <span>Terms, Disclaimers & Data Handling</span>
         </div>
-        <button style={{ background: 'none', border: 'none', color: '#9b9b9b', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.78rem' }}>
+        <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.78rem' }}>
           {legalExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           {legalExpanded ? 'Hide' : 'Read'}
         </button>
@@ -89,11 +89,11 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
 
       {legalExpanded && (
         <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <p><strong style={{ color: '#f8fafc' }}>Inferences, not facts.</strong> Everything this tool shows you — personas, intents, predictions, "what advertisers know" — is an <strong>inference</strong> reconstructed from your own export, the same way an ad network would guess. Predictions are illustrations of what your data makes guessable, not certainties, and nothing here is a statement about what any company actually knows or does.</p>
-          <p><strong style={{ color: '#f8fafc' }}>Not affiliated.</strong> This tool is not affiliated with, endorsed by, or connected to Google, Meta, Anthropic, OpenAI, or any other company named in your data or in the interface. Product names appear only to describe your export's contents.</p>
-          <p><strong style={{ color: '#f8fafc' }}>Your data, your device.</strong> Archives are parsed in your browser's memory and never uploaded, stored, or logged by this tool. There are no accounts, cookies, or persistence of any kind. If you use Tier 2 (copy a prompt) or Tier 3 (your own API key), you are choosing to send the previewed, scrubbed text to the AI provider you selected — their data-handling terms then apply to that text. The scrub is a best-effort safeguard, not a guarantee; the review screen exists so you can read every query before anything leaves.</p>
-          <p><strong style={{ color: '#f8fafc' }}>No professional advice.</strong> Nothing here is legal, medical, financial, or security advice.</p>
-          <p><strong style={{ color: '#f8fafc' }}>As is.</strong> Provided "as is", without warranty of any kind. Use at your own discretion.</p>
+          <p><strong style={{ color: 'var(--text)' }}>Inferences, not facts.</strong> Everything this tool shows you — personas, intents, predictions, "what advertisers know" — is an <strong>inference</strong> reconstructed from your own export, the same way an ad network would guess. Predictions are illustrations of what your data makes guessable, not certainties, and nothing here is a statement about what any company actually knows or does.</p>
+          <p><strong style={{ color: 'var(--text)' }}>Not affiliated.</strong> This tool is not affiliated with, endorsed by, or connected to Google, Meta, Anthropic, OpenAI, or any other company named in your data or in the interface. Product names appear only to describe your export's contents.</p>
+          <p><strong style={{ color: 'var(--text)' }}>Your data, your device.</strong> Archives are parsed in your browser's memory and never uploaded, stored, or logged by this tool. There are no accounts, cookies, or persistence of any kind. If you use Tier 2 (copy a prompt) or Tier 3 (your own API key), you are choosing to send the previewed, scrubbed text to the AI provider you selected — their data-handling terms then apply to that text. The scrub is a best-effort safeguard, not a guarantee; the review screen exists so you can read every query before anything leaves.</p>
+          <p><strong style={{ color: 'var(--text)' }}>No professional advice.</strong> Nothing here is legal, medical, financial, or security advice.</p>
+          <p><strong style={{ color: 'var(--text)' }}>As is.</strong> Provided "as is", without warranty of any kind. Use at your own discretion.</p>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>Plain-language draft — pending formal legal review before any paid release.</p>
         </div>
       )}

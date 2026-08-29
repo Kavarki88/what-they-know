@@ -1,8 +1,10 @@
-# What They Know
+# Not Listening
 
-**See what ad networks can infer about you — from your own data, analyzed entirely in your browser. Nothing is uploaded.**
+**Your phone isn't listening. See what they already know about you — from your own data, analyzed entirely in your browser. Nothing is uploaded.**
 
 ### → Try it live at **[notlistening.app](https://notlistening.app)**
+
+<sub>*The repository is named `what-they-know` — the project's original internal slug. **Same project.** Only the user-facing product name is "Not Listening."*</sub>
 
 Drop your own Google (Takeout) or Meta (Instagram/Facebook) data export, and this tool reconstructs — right on your device — the kind of profile an advertiser builds from it: who you look like, what you're planning, the ads you're about to see, how much personal data your searches expose, and why your phone *feels* like it's listening (it isn't — here's the real explanation).
 

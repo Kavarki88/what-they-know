@@ -16,7 +16,7 @@ export const TemporalView: React.FC<TemporalViewProps> = ({ inferences }) => {
       padding: '1.25rem',
       marginBottom: '1.5rem'
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
         <Activity size={18} />
         <span>Temporal Interest Volume Trends (Identity vs. Active Spikes)</span>
       </div>
@@ -27,9 +27,9 @@ export const TemporalView: React.FC<TemporalViewProps> = ({ inferences }) => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         {inferences.slice(0, 5).map((inf, i) => (
           <div key={i} style={{ background: '#131209', padding: '0.6rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: '#f8fafc', fontWeight: 600, marginBottom: '0.3rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text)', fontWeight: 600, marginBottom: '0.3rem' }}>
               <span>{inf.label}</span>
-              <span style={{ color: '#38bdf8' }}>{inf.count.toLocaleString()} volume</span>
+              <span style={{ color: 'var(--accent)' }}>{inf.count.toLocaleString()} volume</span>
             </div>
             <div style={{ background: '#1f1f1f', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
               <div

@@ -37,7 +37,7 @@ export function buildVerdict(synth: SynthData): VerdictResult {
   const metaSearchFound = (synth.acts || []).slice(0, 300).some(a => META_PRIVACY.test(a.text)) ||
                           (synth.looseSignals || []).some(s => META_PRIVACY.test(s));
 
-  let conclusion = `When those ads appear in the coming weeks, you'll think "my phone must have heard me." It didn't. You searched your way here — and anyone holding this telemetry could have predicted your next few weeks without hearing a single word.`;
+  let conclusion = `When those ads appear in the coming weeks, you'll think "my phone must have heard me." It didn't. You searched your way here — and anyone holding this telemetry could have predicted your next few weeks without hearing a single word. And nothing here is listening to you either — that's the whole point. It only read the data you already had.`;
 
   if (metaSearchFound) {
     conclusion += `\n\nYou even searched "what do brands know about me" — this feature is the exact answer you were looking for.`;

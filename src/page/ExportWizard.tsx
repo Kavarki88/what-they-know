@@ -17,7 +17,7 @@ type PlatformId = 'google' | 'instagram' | 'facebook';
 // Abstract, annotated mocks of the one confusing step per platform — NOT
 // screenshots of Google/Meta's UI (avoids shipping their copyrighted
 // interfaces; nominative-use-safe). Flat, one accent, matches the app.
-const C = { panel: '#0f0f0f', row: '#1c1c1c', border: '#2f2f2f', text: '#dcdcdc', mute: '#8a8a8a', accent: '#38bdf8', on: '#4ade80' };
+const C = { panel: '#131519', row: '#20242b', border: '#343b46', text: '#d7dae0', mute: '#8a92a0', accent: '#72ADD6', on: '#83BE97' };
 
 const TakeoutMock: React.FC = () => (
   <svg viewBox="0 0 320 176" width="100%" style={{ maxWidth: 340, display: 'block' }} role="img" aria-label="Mock of Google Takeout: click Deselect all, then check only My Activity">
@@ -174,14 +174,14 @@ function downloadReminder(p: Platform): void {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//What They Know//Export Reminder//EN',
+    'PRODID:-//Not Listening//Export Reminder//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${uid}`,
     `DTSTAMP:${icsStamp(now)}`,
     `DTSTART:${icsStamp(start)}`,
     `DTEND:${icsStamp(end)}`,
-    `SUMMARY:Check your ${p.name} export — see what they know`,
+    `SUMMARY:Your ${p.name} export is ready — see what they know (Not Listening)`,
     `DESCRIPTION:${desc.replace(/,/g, '\\,')}`,
     `URL:${url}`,
     'BEGIN:VALARM',
@@ -241,7 +241,7 @@ export const ExportWizard: React.FC = () => {
       {/* ── PLATFORM PICKER ─────────────────────────────────────────── */}
       {!active && (
         <>
-          <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.35rem' }}>
             No file yet? Get one in a few clicks.
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0 0 1rem' }}>
@@ -255,7 +255,7 @@ export const ExportWizard: React.FC = () => {
                 className="btn btn-outline"
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '0.25rem', padding: '0.85rem 1rem', textAlign: 'left', height: 'auto' }}
               >
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, fontSize: '0.95rem', color: '#f8fafc' }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)' }}>
                   {p.name}
                   {p.fastest && (
                     <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#4ade80', border: '1px solid #166534', borderRadius: '999px', padding: '0.05rem 0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Fastest</span>
@@ -278,7 +278,7 @@ export const ExportWizard: React.FC = () => {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem' }}>
-            <span style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>Export your {active.name} data</span>
+            <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>Export your {active.name} data</span>
             {active.fastest && <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#4ade80', border: '1px solid #166534', borderRadius: '999px', padding: '0.05rem 0.4rem', textTransform: 'uppercase' }}>Fastest</span>}
           </div>
           <p style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0 0 0.9rem' }}>
@@ -288,7 +288,7 @@ export const ExportWizard: React.FC = () => {
           <ol style={{ margin: '0 0 1rem', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', counterReset: 'step' }}>
             {active.steps.map((s, i) => (
               <li key={i} style={{ display: 'flex', gap: '0.7rem', fontSize: '0.86rem', color: '#dcdcdc', lineHeight: 1.55 }}>
-                <span style={{ flexShrink: 0, width: '1.5rem', height: '1.5rem', borderRadius: '999px', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.4)', color: '#38bdf8', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: '1.5rem', height: '1.5rem', borderRadius: '999px', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.4)', color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
                 <span>{s}</span>
               </li>
             ))}
@@ -338,7 +338,7 @@ export const ExportWizard: React.FC = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
             <CheckCircle2 size={18} color="#4ade80" />
-            <span style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc' }}>Nice — now {active.name} builds your file.</span>
+            <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>Nice — now {active.name} builds your file.</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: '#dcdcdc', margin: '0 0 1.1rem', lineHeight: 1.55 }}>
             {active.speed.toLowerCase().includes('day')
@@ -348,7 +348,7 @@ export const ExportWizard: React.FC = () => {
 
           {/* Re-engagement — both generated on-device, nothing sent through us */}
           <div style={{ ...cardBase, marginBottom: '0.85rem' }}>
-            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f8fafc', marginBottom: '0.6rem' }}>Give yourself a way back</div>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.6rem' }}>Give yourself a way back</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
               <a href={selfReminderHref(active)} className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Mail size={15} /> Email myself the link
@@ -364,18 +364,18 @@ export const ExportWizard: React.FC = () => {
 
           {/* The Instant Mirror as the immediate payoff for the wait */}
           <div onClick={scrollToMirror} style={{ ...cardBase, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.85rem', background: 'rgba(56, 189, 248, 0.06)', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
-            <Eye size={20} color="#38bdf8" style={{ flexShrink: 0 }} />
+            <Eye size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc' }}>Don't wait empty-handed</div>
+              <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text)' }}>Don't wait empty-handed</div>
               <div style={{ fontSize: '0.8rem', color: '#e0f2fe', lineHeight: 1.5 }}>
-                See what this page already knows about you — no file needed. <span style={{ color: '#38bdf8', fontWeight: 600, whiteSpace: 'nowrap' }}>Show me →</span>
+                See what this page already knows about you — no file needed. <span style={{ color: 'var(--accent)', fontWeight: 600, whiteSpace: 'nowrap' }}>Show me →</span>
               </div>
             </div>
           </div>
 
           {/* Frictionless re-entry */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-            <FileArchive size={16} color="#38bdf8" />
+            <FileArchive size={16} color="var(--accent)" />
             <span>When your <code>.zip</code> arrives, just drop it at the top of this box — no account, nothing to log in to. <ArrowRight size={13} style={{ verticalAlign: 'middle' }} /></span>
           </div>
         </>

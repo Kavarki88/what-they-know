@@ -145,7 +145,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
       }}>
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#38bdf8', fontWeight: 700, fontSize: '1.1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--accent)', fontWeight: 700, fontSize: '1.1rem' }}>
             <ShieldCheck size={22} />
             <span>Select Your Privacy & Analysis Tier (v4.0 Architecture)</span>
           </div>
@@ -188,14 +188,14 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
             onClick={() => setSelectedTier('tier2')}
             style={{
               background: selectedTier === 'tier2' ? 'rgba(56, 189, 248, 0.12)' : '#181818',
-              border: selectedTier === 'tier2' ? '2px solid #38bdf8' : '1px solid var(--border)',
+              border: selectedTier === 'tier2' ? '2px solid var(--accent)' : '1px solid var(--border)',
               borderRadius: '12px',
               padding: '1.25rem',
               cursor: 'pointer',
               transition: 'background 0.2s ease, border-color 0.2s ease'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
               <Copy size={18} />
               <span>Tier 2 — Manual Bridge</span>
             </div>
@@ -212,14 +212,14 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
             onClick={() => setSelectedTier('tier3')}
             style={{
               background: selectedTier === 'tier3' ? 'rgba(56, 189, 248, 0.12)' : '#181818',
-              border: selectedTier === 'tier3' ? '2px solid #38bdf8' : '1px solid var(--border)',
+              border: selectedTier === 'tier3' ? '2px solid var(--accent)' : '1px solid var(--border)',
               borderRadius: '12px',
               padding: '1.25rem',
               cursor: 'pointer',
               transition: 'background 0.2s ease, border-color 0.2s ease'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
               <Zap size={18} />
               <span>Tier 3 — Integrated Analysis</span>
             </div>
@@ -235,7 +235,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
         {/* TIER 3 SETUP PANEL */}
         {selectedTier === 'tier3' && (
           <div style={{ background: '#181818', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
-            <strong style={{ fontSize: '0.95rem', color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
+            <strong style={{ fontSize: '0.95rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
               <Key size={16} /> Tier 3 Client-Side BYOK Key Configuration
             </strong>
 
@@ -359,7 +359,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
             {/* PAYLOAD PREVIEW DRAWER */}
             {showPayloadPreview && (
               <div style={{ marginTop: '1rem', background: '#000000', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', maxHeight: '200px', overflowY: 'auto' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#38bdf8', marginBottom: '0.3rem' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent)', marginBottom: '0.3rem' }}>
                   Exact PII-Scrubbed Payload Sent to Model API:
                 </div>
                 <pre style={{ fontSize: '0.72rem', color: '#cbd5e1', margin: 0, whiteSpace: 'pre-wrap' }}>
@@ -373,7 +373,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
         {/* Footer */}
         <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            Active Tier: <strong style={{ color: selectedTier === 'tier1' ? '#22c55e' : selectedTier === 'tier2' ? '#38bdf8' : '#38bdf8' }}>{selectedTier.toUpperCase()}</strong>
+            Active Tier: <strong style={{ color: selectedTier === 'tier1' ? '#22c55e' : selectedTier === 'tier2' ? 'var(--accent)' : 'var(--accent)' }}>{selectedTier.toUpperCase()}</strong>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button

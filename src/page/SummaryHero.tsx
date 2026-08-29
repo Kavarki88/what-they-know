@@ -49,11 +49,11 @@ export const SummaryHero: React.FC<SummaryHeroProps> = ({
       gap: '1rem'
     }}>
       <div style={{ flex: 1, minWidth: '280px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 700, fontSize: '0.88rem', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.4rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, fontSize: '0.88rem', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.4rem' }}>
           <Sparkles size={16} />
           <span>Shareable Privacy Takeaway Summary</span>
         </div>
-        <p style={{ fontSize: '1.05rem', fontWeight: 600, color: '#f8fafc', margin: 0, lineHeight: '1.5' }}>
+        <p style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text)', margin: 0, lineHeight: '1.5' }}>
           "{summaryText}"
         </p>
       </div>
