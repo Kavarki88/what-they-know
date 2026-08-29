@@ -37,8 +37,8 @@ export const SummaryHero: React.FC<SummaryHeroProps> = ({
 
   return (
     <div style={{
-      background: 'rgba(56, 189, 248, 0.07)',
-      border: '1px solid rgba(56, 189, 248, 0.4)',
+      background: 'rgba(114, 173, 214, 0.07)',
+      border: '1px solid rgba(114, 173, 214, 0.4)',
       borderRadius: '12px',
       padding: '1.25rem 1.5rem',
       marginBottom: '1.5rem',
@@ -63,7 +63,7 @@ export const SummaryHero: React.FC<SummaryHeroProps> = ({
         onClick={handleCopy}
         style={{
           background: copied ? 'var(--success)' : 'var(--accent)',
-          color: '#181818',
+          color: 'var(--card-bg)',
           fontWeight: 700,
           fontSize: '0.82rem',
           padding: '0.5rem 1rem',

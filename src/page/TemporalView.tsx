@@ -10,7 +10,7 @@ export const TemporalView: React.FC<TemporalViewProps> = ({ inferences }) => {
 
   return (
     <div style={{
-      background: '#181818',
+      background: 'var(--card-bg)',
       border: '1px solid var(--border)',
       borderRadius: '12px',
       padding: '1.25rem',
@@ -26,7 +26,7 @@ export const TemporalView: React.FC<TemporalViewProps> = ({ inferences }) => {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         {inferences.slice(0, 5).map((inf, i) => (
-          <div key={i} style={{ background: '#131209', padding: '0.6rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border)' }}>
+          <div key={i} style={{ background: 'var(--surface-1)', padding: '0.6rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text)', fontWeight: 600, marginBottom: '0.3rem' }}>
               <span>{inf.label}</span>
               <span style={{ color: 'var(--accent)' }}>{inf.count.toLocaleString()} volume</span>

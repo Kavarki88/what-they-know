@@ -517,7 +517,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
       {archives.length > 0 && (
         <div style={{
           marginTop: '1.25rem',
-          background: '#131209',
+          background: 'var(--surface-1)',
           border: '1px solid var(--border)',
           borderRadius: '12px',
           padding: '1rem',
@@ -549,7 +549,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                   }}
                 >
                   <span>{a.filename} ({(a.size / (1024 * 1024)).toFixed(1)} MB)</span>
-                  <span style={{ fontSize: '0.7rem', color: a.source === 'meta' ? 'var(--accent)' : '#22c55e', textTransform: 'uppercase', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.7rem', color: a.source === 'meta' ? 'var(--accent)' : 'var(--success)', textTransform: 'uppercase', fontWeight: 700 }}>
                     [{a.source}]
                   </span>
                   <button
@@ -575,7 +575,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             <button
               className="btn btn-outline"
               onClick={clearAllArchives}
-              style={{ fontSize: '0.78rem', padding: '0.4rem 0.75rem', color: '#ef4444', borderColor: '#7f1d1d', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+              style={{ fontSize: '0.78rem', padding: '0.4rem 0.75rem', color: 'var(--danger)', borderColor: '#7f1d1d', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
             >
               <Trash2 size={14} /> Clear All
             </button>
@@ -601,7 +601,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {hasGoogle && derivedHome && (
             <div
               onClick={openPreciseHome}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', background: 'rgba(56, 189, 248, 0.06)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '0.85rem 1.1rem', marginBottom: '1.25rem', cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', background: 'rgba(114, 173, 214, 0.06)', border: '1px solid rgba(114, 173, 214, 0.3)', borderRadius: '12px', padding: '0.85rem 1.1rem', marginBottom: '1.25rem', cursor: 'pointer' }}
             >
               <MapPin size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
               <p style={{ fontSize: '0.88rem', color: '#e0f2fe', margin: 0, lineHeight: 1.5 }}>
@@ -627,11 +627,11 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           )}
 
           {/* V4.0 PRIVACY TIER BAR */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#131209', padding: '0.75rem 1rem', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--surface-1)', padding: '0.75rem 1rem', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem' }}>
-              <ShieldCheck size={18} color={privacyTier === 'tier1' ? '#22c55e' : privacyTier === 'tier2' ? 'var(--accent)' : 'var(--accent)'} />
+              <ShieldCheck size={18} color={privacyTier === 'tier1' ? 'var(--success)' : privacyTier === 'tier2' ? 'var(--accent)' : 'var(--accent)'} />
               <span style={{ color: 'var(--text-muted)' }}>Active Analysis Tier:</span>
-              <strong style={{ color: privacyTier === 'tier1' ? '#22c55e' : privacyTier === 'tier2' ? 'var(--accent)' : 'var(--accent)' }}>
+              <strong style={{ color: privacyTier === 'tier1' ? 'var(--success)' : privacyTier === 'tier2' ? 'var(--accent)' : 'var(--accent)' }}>
                 {privacyTier === 'tier1' ? 'Tier 1 — Offline Zero-Egress' : privacyTier === 'tier2' ? 'Tier 2 — Manual AI Prompt Bridge' : 'Tier 3 — Integrated Model Analysis'}
               </strong>
             </div>
@@ -656,7 +656,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* THE AHA — the star of the whole tool. Testers reached the "wow"
               at the AI reveal, not the raw data, so it leads. */}
-          <div style={{ background: 'rgba(56, 189, 248, 0.07)', border: '1px solid rgba(56, 189, 248, 0.4)', borderRadius: '12px', padding: '1.25rem 1.4rem', marginBottom: '1.5rem' }}>
+          <div style={{ background: 'rgba(114, 173, 214, 0.07)', border: '1px solid rgba(114, 173, 214, 0.4)', borderRadius: '12px', padding: '1.25rem 1.4rem', marginBottom: '1.5rem' }}>
             <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
               Start here
             </div>
@@ -670,7 +670,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               <button
                 className="btn"
                 onClick={openPhone}
-                style={{ background: 'var(--accent)', color: '#181818', fontWeight: 700, fontSize: '0.9rem', padding: '0.65rem 1.25rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', border: 'none' }}
+                style={{ background: 'var(--accent)', color: 'var(--card-bg)', fontWeight: 700, fontSize: '0.9rem', padding: '0.65rem 1.25rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', border: 'none' }}
               >
                 <MicOff size={18} />
                 <span>Is My Phone Listening? Find Out →</span>
@@ -704,7 +704,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               onChange={e => setSearchQuery(e.target.value)}
               style={{
                 width: '100%',
-                background: '#181818',
+                background: 'var(--card-bg)',
                 border: '1px solid var(--border)',
                 borderRadius: '8px',
                 padding: '0.6rem 0.75rem 0.6rem 2.25rem',
@@ -719,7 +719,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {modelResult && (
             <div style={{
               background: 'rgba(2, 132, 199, 0.07)',
-              border: '1px solid rgba(56, 189, 248, 0.5)',
+              border: '1px solid rgba(114, 173, 214, 0.5)',
               borderRadius: '12px',
               padding: '1.5rem',
               marginBottom: '1.5rem',
@@ -736,7 +736,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
               {!!modelResult.safetyRedactions && modelResult.safetyRedactions > 0 && (
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0 0 0.75rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <ShieldCheck size={14} color="#4ade80" />
+                  <ShieldCheck size={14} color="var(--identity)" />
                   {modelResult.safetyRedactions} model {modelResult.safetyRedactions === 1 ? 'statement was' : 'statements were'} withheld for touching a sensitive topic — the tool won't assert things about your health, finances, beliefs, or relationships.
                 </p>
               )}
@@ -746,7 +746,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               </p>
 
               {modelResult.hiddenInferences.length > 0 && (
-                <div style={{ background: '#131209', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', marginBottom: '1rem' }}>
+                <div style={{ background: 'var(--surface-1)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', marginBottom: '1rem' }}>
                   <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
                     Model-Discovered Cross-Signal Inferences:
                   </div>
@@ -765,7 +765,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0.75rem' }}>
                     {modelResult.intents.map((mi, i) => (
-                      <div key={i} style={{ background: '#131209', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
+                      <div key={i} style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
                         <strong style={{ fontSize: '0.95rem', color: 'var(--text)', display: 'block', marginBottom: '0.2rem' }}>
                           {mi.label}
                         </strong>
@@ -775,7 +775,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                         <p style={{ fontSize: '0.8rem', color: '#cbd5e1', margin: '0.2rem 0' }}>
                           <strong>Prediction:</strong> {mi.prediction}
                         </p>
-                        <p style={{ fontSize: '0.78rem', color: '#fb923c', margin: 0 }}>
+                        <p style={{ fontSize: '0.78rem', color: 'var(--intent)', margin: 0 }}>
                           <strong>Predicted Ads:</strong> {mi.adsToExpect.join(', ')}
                         </p>
                       </div>
@@ -789,43 +789,38 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {/* 4. RIGHT NOW INTENTS (HEADLINE CARDS + MINOR COLLAPSED LINE) */}
           {hasGoogle && googleTermIntents.length > 0 && (
             <div id="section-intents" style={{
-              background: 'rgba(239, 68, 68, 0.06)',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
-              borderRadius: '12px',
-              padding: '1.5rem',
-              marginBottom: '1.5rem',
+              padding: 0,
+              marginBottom: '2.5rem',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#ef4444', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
-                <Flame size={20} />
-                <span>Right Now: What You're Actively Planning ({headlineIntents.length} Headline Intents)</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+                <Flame size={14} color="var(--intent)" />
+                <span>Right now — what you’re actively planning · {headlineIntents.length} intents</span>
               </div>
 
               {/* HEADLINE CARDS */}
               {headlineIntents.length > 0 && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '0.85rem' }}>
                   {headlineIntents.map((intent, idx) => (
-                    <div key={idx} style={{ background: '#131209', border: '1px solid rgba(249, 115, 22, 0.3)', borderRadius: '8px', padding: '1rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                        <strong style={{ fontSize: '1.05rem', color: 'var(--text)' }}>
+                    <div key={idx} style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '10px', padding: '1.1rem 1.15rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                        <strong style={{ fontFamily: 'var(--font-display)', fontWeight: 560, fontSize: '1.1rem', color: 'var(--text)' }}>
                           {displayTitle(intent.term)}
                         </strong>
-                        <span style={{ fontSize: '0.68rem', background: '#9a3412', color: '#fecaca', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700, textTransform: 'capitalize', whiteSpace: 'nowrap' }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', background: 'rgba(230, 168, 92, 0.13)', color: 'var(--intent)', padding: '0.2rem 0.5rem', borderRadius: '999px', fontWeight: 600, textTransform: 'lowercase', whiteSpace: 'nowrap', letterSpacing: '0.02em' }}>
                           {confidencePhrase(intent)}
                         </span>
                       </div>
 
-                      <p style={{ fontSize: '0.84rem', color: '#fed7aa', margin: '0.3rem 0', fontWeight: 600 }}>
-                        {intent.kind ? `Looks like you're ${intent.kind}.` : `Active seeking research on "${displayTitle(intent.term)}".`}{' '}
-                        <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>
-                          ({intent.recentCount} searches across {intent.recentDays} days this month{intent.novel ? ' · never searched prior' : ''})
-                        </span>
+                      <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '0.3rem 0 0.6rem', lineHeight: 1.5 }}>
+                        <span style={{ color: 'var(--text)' }}>{intent.kind ? `Looks like you’re ${intent.kind}.` : `Active research on “${displayTitle(intent.term)}”.`}</span>{' '}
+                        {intent.recentCount} searches across {intent.recentDays} days this month{intent.novel ? ' · never before' : ''}
                       </p>
 
                       {intent.memberTerms && intent.memberTerms.length > 0 && (
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', margin: '0.4rem 0' }}>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Clustered Evidence:</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.08em', alignSelf: 'center' }}>Evidence</span>
                           {intent.memberTerms.slice(0, 4).map((sub, i) => (
-                            <span key={i} className="tag" style={{ background: '#1f1f1f', color: '#fb923c', fontSize: '0.7rem' }}>
+                            <span key={i} className="tag" style={{ background: 'var(--surface-3)', color: 'var(--intent)', fontSize: '0.7rem', border: '1px solid rgba(230, 168, 92, 0.2)' }}>
                               {displayTitle(sub)}
                             </span>
                           ))}
@@ -834,7 +829,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.5rem' }}>
                         {intent.evidence.slice(0, 3).map((ev, i) => (
-                          <span key={i} className="tag" style={{ background: '#1f1f1f', color: '#cbd5e1', fontSize: '0.74rem' }}>
+                          <span key={i} className="tag" style={{ fontFamily: 'var(--font-mono)', background: 'var(--surface-1)', color: 'var(--text-muted)', fontSize: '0.68rem', border: '1px solid var(--border)' }}>
                             [{ev.source}{formatDateBadge(ev.time) ? ` · ${formatDateBadge(ev.time)}` : ''}] {ev.text}
                           </span>
                         ))}
@@ -846,7 +841,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
               {/* MINOR COLLAPSED RECENT ACTIVITY LINE */}
               {minorIntents.length > 0 && (
-                <div style={{ marginTop: '0.85rem', background: '#131209', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                <div style={{ marginTop: '0.85rem', background: 'var(--surface-1)', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                   <strong style={{ color: '#fed7aa' }}>Also active recently: </strong>
                   {minorIntents.map((item, idx) => (
                     <span key={idx}>
@@ -894,8 +889,8 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {/* 4. CROSS-SOURCE FUSED PERSONA */}
           {fusedResult && (
             <div id="section-persona" style={{
-              background: 'rgba(56, 189, 248, 0.07)',
-              border: '1px solid rgba(56, 189, 248, 0.5)',
+              background: 'rgba(114, 173, 214, 0.07)',
+              border: '1px solid rgba(114, 173, 214, 0.5)',
               borderRadius: '12px',
               padding: '1.5rem',
               marginBottom: '1.5rem',
@@ -909,7 +904,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               </p>
 
               {fusedResult.corroborations.length > 0 && (
-                <div style={{ marginTop: '0.85rem', background: '#131209', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                <div style={{ marginTop: '0.85rem', background: 'var(--surface-1)', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
                   <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
                     ✅ Cross-Confirmed Traits ({fusedResult.corroborations.length}):
                   </div>
@@ -926,13 +921,13 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {/* 5. GOOGLE BEHAVIORAL PERSONA (IF NO FUSION) */}
           {hasGoogle && !hasMeta && googlePersonaText && (
             <div id="section-persona" style={{
-              background: 'rgba(34, 197, 94, 0.06)',
-              border: '1px solid rgba(34, 197, 94, 0.4)',
+              background: 'rgba(131, 190, 151, 0.06)',
+              border: '1px solid rgba(131, 190, 151, 0.4)',
               borderRadius: '12px',
               padding: '1.5rem',
               marginBottom: '1.5rem',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4ade80', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
                 <Sparkles size={18} />
                 <span>Behavioral Profile Persona (Google Activity Inference)</span>
               </div>
@@ -948,8 +943,8 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {/* 6. META PERSONA (IF NO GOOGLE) */}
           {hasMeta && !hasGoogle && metaPersonaText && canPopulate('meta', 'persona') && (
             <div style={{
-              background: 'rgba(56, 189, 248, 0.06)',
-              border: '1px solid rgba(56, 189, 248, 0.4)',
+              background: 'rgba(114, 173, 214, 0.06)',
+              border: '1px solid rgba(114, 173, 214, 0.4)',
               borderRadius: '12px',
               padding: '1.5rem',
               marginBottom: '1.5rem',
@@ -964,7 +959,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                   onClick={handleShareSnapshot}
                   style={{
                     background: copied ? 'var(--success)' : 'var(--accent)',
-                    color: '#181818',
+                    color: 'var(--card-bg)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.5rem',
@@ -988,7 +983,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 7. EVIDENCE-BACKED SELF-INFERENCES (13 TRAITS) */}
           {hasGoogle && googleInferences.length > 0 && (
-            <div id="section-traits" style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div id="section-traits" style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ marginBottom: '0.75rem' }}>
                 <strong style={{ fontSize: '1rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <UserCheck size={18} /> Evidence-Backed Self-Inferences ({googleInferences.filter(inferenceMatchesSearch).length})
@@ -1000,7 +995,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '0.75rem' }}>
                 {googleInferences.filter(inferenceMatchesSearch).map((inf, i) => (
-                  <div key={i} style={{ background: '#131209', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
+                  <div key={i} style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                       <strong style={{ fontSize: '0.88rem', color: inf.sensitive ? '#f43f5e' : 'var(--text)' }}>
                         {inf.label}
@@ -1037,8 +1032,8 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {/* 8. LOCAL PII PRIVACY CALLOUT */}
           {hasGoogle && totalPiiItems > 0 && (
             <div id="section-pii" style={{
-              background: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
+              background: 'rgba(114, 173, 214, 0.08)',
+              border: '1px solid rgba(114, 173, 214, 0.3)',
               borderRadius: '12px',
               padding: '1.25rem',
               marginBottom: '1.5rem'
@@ -1061,7 +1056,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               </p>
 
               {showPiiDetails && (
-                <div style={{ marginTop: '0.85rem', background: '#131209', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', maxHeight: '200px', overflowY: 'auto' }}>
+                <div style={{ marginTop: '0.85rem', background: 'var(--surface-1)', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', maxHeight: '200px', overflowY: 'auto' }}>
                   {Object.entries(googlePii).map(([kind, items]) => items.length > 0 && (
                     <div key={kind} style={{ marginBottom: '0.5rem' }}>
                       <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase' }}>{kind}s ({items.length}):</div>
@@ -1081,9 +1076,9 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 9. YOUTUBE INSIGHTS (SEPARATE WATCHED VIDEOS VS LISTENED MUSIC) */}
           {hasGoogle && googleYtInsights.totalWatched > 0 && (
-            <div style={{ background: '#181818', border: '1px solid #ef4444', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--danger)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#f87171', fontWeight: 700, fontSize: '0.95rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--exposure)', fontWeight: 700, fontSize: '0.95rem' }}>
                   <Tv size={18} />
                   <span>YouTube Telemetry Insights ({showAllTimeYt ? 'All-Time' : 'Last 90 Days'})</span>
                 </div>
@@ -1112,7 +1107,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
               {/* 🎵 LISTENED MUSIC */}
               {ytListenedList.length > 0 && (
-                <div style={{ borderTop: '1px solid rgba(239, 68, 68, 0.3)', paddingTop: '0.75rem' }}>
+                <div style={{ borderTop: '1px solid rgba(224, 138, 128, 0.3)', paddingTop: '0.75rem' }}>
                   <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#e0f2fe', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
                     <Music size={14} /> What You've Listened To Lately ({ytListenedList.length} Top Music Artists)
                   </div>
@@ -1135,9 +1130,9 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 11. MAPS TRAVEL OUTLIERS VS HOME METRO */}
           {hasGoogle && (googleTopPlaces.travel.length > 0 || googleTopPlaces.home.length > 0) && (
-            <div style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ marginBottom: '0.75rem' }}>
-                <strong style={{ fontSize: '0.95rem', color: '#4ade80', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <strong style={{ fontSize: '0.95rem', color: 'var(--identity)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Compass size={18} /> Places Looked Up Away From Home (Maps Outliers)
                 </strong>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
@@ -1170,7 +1165,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               Precise location is inferred PII: shown on demand only, never a
               headline, and its tokens are already excluded from every payload. */}
           {hasGoogle && derivedHome && (
-            <div id="section-precise-home" style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div id="section-precise-home" style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               {!showPreciseHome ? (
                 <button
                   onClick={() => setShowPreciseHome(true)}
@@ -1182,7 +1177,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 </button>
               ) : (
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4ade80', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.6rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.6rem' }}>
                     <MapPin size={16} /> From a metro to a {derivedHome.precision === 'address' ? 'single address' : 'specific suburb'}
                   </div>
                   <p style={{ fontSize: '0.86rem', color: '#dcdcdc', lineHeight: 1.6, margin: '0 0 0.6rem' }}>
@@ -1212,8 +1207,8 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 12. LOCATION STATE UX (ON-DEVICE TIMELINE NOTICE) */}
           {hasGoogle && canPopulate('google', 'locations') && (
-            <div style={{ background: '#181818', border: '1px solid #15803d', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4ade80', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid #15803d', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
                 <MapPin size={18} />
                 <span>Google Location History (GPS Trajectory Trail)</span>
               </div>
@@ -1250,7 +1245,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 13. META PROFILE INFERENCES */}
           {hasMeta && heroInferences.length > 0 && canPopulate('meta', 'inferences') && (
-            <div style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                 <strong style={{ fontSize: '0.95rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <UserCheck size={18} /> Meta Profile Inferences ({filterItems(heroInferences.map(i => i.label)).length})
@@ -1282,7 +1277,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 14. META CONTACT-LIST ADVERTISERS */}
           {hasMeta && dedupedMetaAdvertisers.length > 0 && canPopulate('meta', 'advertisers') && (
-            <div id="section-advertisers" style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div id="section-advertisers" style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ marginBottom: '0.75rem' }}>
                 <strong style={{ fontSize: '1.1rem', color: 'var(--text)', display: 'block' }}>
                   <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{dedupedMetaAdvertisers.length.toLocaleString()} advertisers</span> uploaded a contact list containing your info to Meta.
@@ -1290,7 +1285,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                 {featuredShowcaseAdvertisers.filter(b => matchesSearch(b.display)).map((brandEntity, i) => (
-                  <span key={i} className="tag" style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#e0f2fe', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '0.35rem 0.75rem' }}>
+                  <span key={i} className="tag" style={{ background: 'rgba(114, 173, 214, 0.15)', color: '#e0f2fe', border: '1px solid rgba(114, 173, 214, 0.3)', padding: '0.35rem 0.75rem' }}>
                     {brandEntity.display}
                   </span>
                 ))}
@@ -1300,7 +1295,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 15. SEARCH HISTORY VAULT (RAW MATERIAL DOWN BOTTOM) */}
           {hasGoogle && googleSearchQueries.length > 0 && canPopulate('google', 'searchHistory') && (
-            <div style={{ background: '#181818', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                 <div>
                   <strong style={{ fontSize: '1rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1318,7 +1313,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               </div>
 
               {showAllSearchQueries && (
-                <div style={{ marginTop: '1rem', maxHeight: '300px', overflowY: 'auto', background: '#131209', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                <div style={{ marginTop: '1rem', maxHeight: '300px', overflowY: 'auto', background: 'var(--surface-1)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                     {filterItems(googleSearchQueries).map((q, i) => (
                       <span key={i} className="tag" style={{ background: '#075985', color: '#e0f2fe', border: '1px solid #0369a1' }}>

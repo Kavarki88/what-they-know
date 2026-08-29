@@ -37,7 +37,7 @@ const TakeoutMock: React.FC = () => (
       <g key={i} opacity={r.on || r.opt ? 1 : 0.45}>
         <rect x="14" y={r.y} width="292" height="24" rx="5" fill={C.row} />
         <rect x="24" y={r.y + 6} width="12" height="12" rx="3" fill={r.on ? C.on : 'none'} stroke={r.on ? C.on : C.mute} />
-        {r.on && <path d={`M27 ${r.y + 12} l2.5 2.5 l4.5 -5`} stroke="#0f0f0f" strokeWidth="1.6" fill="none" />}
+        {r.on && <path d={`M27 ${r.y + 12} l2.5 2.5 l4.5 -5`} stroke="#131519" strokeWidth="1.6" fill="none" />}
         <text x="46" y={r.y + 16} fill={r.on ? C.text : C.mute} fontSize="11" fontWeight={r.on ? 700 : 400} fontFamily="system-ui">{r.label}</text>
         {r.note && <text x="300" y={r.y + 16} fill={C.accent} fontSize="10" fontWeight="700" fontFamily="system-ui" textAnchor="end">{r.note}</text>}
       </g>
@@ -63,7 +63,7 @@ const MetaMock: React.FC = () => (
     {/* Include */}
     <rect x="14" y="112" width="292" height="26" rx="5" fill={C.row} />
     <rect x="24" y="119" width="12" height="12" rx="3" fill={C.on} stroke={C.on} />
-    <path d="M27 125 l2.5 2.5 l4.5 -5" stroke="#0f0f0f" strokeWidth="1.6" fill="none" />
+    <path d="M27 125 l2.5 2.5 l4.5 -5" stroke="#131519" strokeWidth="1.6" fill="none" />
     <text x="46" y="129" fill={C.text} fontSize="11" fontWeight="700" fontFamily="system-ui">Ads information</text>
     <text x="300" y="129" fill={C.mute} fontSize="10" fontFamily="system-ui" textAnchor="end">the advertiser reveal</text>
   </svg>
@@ -218,7 +218,7 @@ function selfReminderHref(p: Platform): string {
 }
 
 const cardBase: React.CSSProperties = {
-  background: '#181818',
+  background: 'var(--card-bg)',
   border: '1px solid var(--border)',
   borderRadius: '10px',
   padding: '1rem 1.15rem',
@@ -237,7 +237,7 @@ export const ExportWizard: React.FC = () => {
   const reset = () => { setPlatform(null); setRequested(false); };
 
   return (
-    <div style={{ marginTop: '1rem', background: '#131209', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem' }}>
+    <div style={{ marginTop: '1rem', background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem' }}>
       {/* ── PLATFORM PICKER ─────────────────────────────────────────── */}
       {!active && (
         <>
@@ -258,7 +258,7 @@ export const ExportWizard: React.FC = () => {
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)' }}>
                   {p.name}
                   {p.fastest && (
-                    <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#4ade80', border: '1px solid #166534', borderRadius: '999px', padding: '0.05rem 0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Fastest</span>
+                    <span style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--identity)', border: '1px solid #166534', borderRadius: '999px', padding: '0.05rem 0.4rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Fastest</span>
                   )}
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -279,7 +279,7 @@ export const ExportWizard: React.FC = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem' }}>
             <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>Export your {active.name} data</span>
-            {active.fastest && <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#4ade80', border: '1px solid #166534', borderRadius: '999px', padding: '0.05rem 0.4rem', textTransform: 'uppercase' }}>Fastest</span>}
+            {active.fastest && <span style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--identity)', border: '1px solid #166534', borderRadius: '999px', padding: '0.05rem 0.4rem', textTransform: 'uppercase' }}>Fastest</span>}
           </div>
           <p style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0 0 0.9rem' }}>
             <Clock size={13} /> {active.speed}
@@ -288,7 +288,7 @@ export const ExportWizard: React.FC = () => {
           <ol style={{ margin: '0 0 1rem', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', counterReset: 'step' }}>
             {active.steps.map((s, i) => (
               <li key={i} style={{ display: 'flex', gap: '0.7rem', fontSize: '0.86rem', color: '#dcdcdc', lineHeight: 1.55 }}>
-                <span style={{ flexShrink: 0, width: '1.5rem', height: '1.5rem', borderRadius: '999px', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.4)', color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+                <span style={{ flexShrink: 0, width: '1.5rem', height: '1.5rem', borderRadius: '999px', background: 'rgba(114, 173, 214, 0.12)', border: '1px solid rgba(114, 173, 214, 0.4)', color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
                 <span>{s}</span>
               </li>
             ))}
@@ -297,7 +297,7 @@ export const ExportWizard: React.FC = () => {
           {(() => {
             const Mock = PLATFORM_MOCK[active.id];
             return Mock ? (
-              <div style={{ margin: '0 0 1rem', padding: '0.75rem', background: '#181818', border: '1px solid var(--border)', borderRadius: '8px' }}>
+              <div style={{ margin: '0 0 1rem', padding: '0.75rem', background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '8px' }}>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700, marginBottom: '0.5rem' }}>
                   What you're looking for (illustration)
                 </div>
@@ -337,7 +337,7 @@ export const ExportWizard: React.FC = () => {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-            <CheckCircle2 size={18} color="#4ade80" />
+            <CheckCircle2 size={18} color="var(--identity)" />
             <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>Nice — now {active.name} builds your file.</span>
           </div>
           <p style={{ fontSize: '0.85rem', color: '#dcdcdc', margin: '0 0 1.1rem', lineHeight: 1.55 }}>
@@ -363,7 +363,7 @@ export const ExportWizard: React.FC = () => {
           </div>
 
           {/* The Instant Mirror as the immediate payoff for the wait */}
-          <div onClick={scrollToMirror} style={{ ...cardBase, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.85rem', background: 'rgba(56, 189, 248, 0.06)', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+          <div onClick={scrollToMirror} style={{ ...cardBase, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '0.85rem', background: 'rgba(114, 173, 214, 0.06)', borderColor: 'rgba(114, 173, 214, 0.3)' }}>
             <Eye size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text)' }}>Don't wait empty-handed</div>

@@ -132,8 +132,8 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
       overflowY: 'auto'
     }}>
       <div className="modal-box" style={{
-        background: '#131209',
-        border: '1px solid rgba(56, 189, 248, 0.4)',
+        background: 'var(--surface-1)',
+        border: '1px solid rgba(114, 173, 214, 0.4)',
         borderRadius: '16px',
         maxWidth: '820px',
         width: '100%',
@@ -163,15 +163,15 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
           <div
             onClick={() => setSelectedTier('tier1')}
             style={{
-              background: selectedTier === 'tier1' ? 'rgba(34, 197, 94, 0.12)' : '#181818',
-              border: selectedTier === 'tier1' ? '2px solid #22c55e' : '1px solid var(--border)',
+              background: selectedTier === 'tier1' ? 'rgba(131, 190, 151, 0.12)' : 'var(--card-bg)',
+              border: selectedTier === 'tier1' ? '2px solid var(--success)' : '1px solid var(--border)',
               borderRadius: '12px',
               padding: '1.25rem',
               cursor: 'pointer',
               transition: 'background 0.2s ease, border-color 0.2s ease'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#22c55e', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--success)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
               <Lock size={18} />
               <span>Tier 1 — Offline (Default)</span>
             </div>
@@ -187,7 +187,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
           <div
             onClick={() => setSelectedTier('tier2')}
             style={{
-              background: selectedTier === 'tier2' ? 'rgba(56, 189, 248, 0.12)' : '#181818',
+              background: selectedTier === 'tier2' ? 'rgba(114, 173, 214, 0.12)' : 'var(--card-bg)',
               border: selectedTier === 'tier2' ? '2px solid var(--accent)' : '1px solid var(--border)',
               borderRadius: '12px',
               padding: '1.25rem',
@@ -211,7 +211,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
           <div
             onClick={() => setSelectedTier('tier3')}
             style={{
-              background: selectedTier === 'tier3' ? 'rgba(56, 189, 248, 0.12)' : '#181818',
+              background: selectedTier === 'tier3' ? 'rgba(114, 173, 214, 0.12)' : 'var(--card-bg)',
               border: selectedTier === 'tier3' ? '2px solid var(--accent)' : '1px solid var(--border)',
               borderRadius: '12px',
               padding: '1.25rem',
@@ -234,7 +234,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
 
         {/* TIER 3 SETUP PANEL */}
         {selectedTier === 'tier3' && (
-          <div style={{ background: '#181818', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+          <div style={{ background: 'var(--card-bg)', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
             <strong style={{ fontSize: '0.95rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
               <Key size={16} /> Tier 3 Client-Side BYOK Key Configuration
             </strong>
@@ -244,7 +244,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                 value={provider}
                 onChange={e => setProvider(e.target.value as ModelProvider)}
                 style={{
-                  background: '#131209',
+                  background: 'var(--surface-1)',
                   border: '1px solid var(--border)',
                   color: '#fff',
                   borderRadius: '6px',
@@ -266,7 +266,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                 style={{
                   flex: 1,
                   minWidth: '240px',
-                  background: '#131209',
+                  background: 'var(--surface-1)',
                   border: '1px solid var(--border)',
                   color: '#fff',
                   borderRadius: '6px',
@@ -283,13 +283,13 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
 
             {/* CROSS-SOURCE OPT-IN — a distinct, higher-stakes choice than running Tier 3. */}
             {hasCrossSource && (
-              <div style={{ background: includeCrossSource ? 'rgba(239, 68, 68, 0.08)' : '#131209', border: `1px solid ${includeCrossSource ? 'rgba(239, 68, 68, 0.4)' : 'var(--border)'}`, borderRadius: '8px', padding: '0.75rem 0.9rem', marginBottom: '0.85rem' }}>
+              <div style={{ background: includeCrossSource ? 'rgba(224, 138, 128, 0.08)' : 'var(--surface-1)', border: `1px solid ${includeCrossSource ? 'rgba(224, 138, 128, 0.4)' : 'var(--border)'}`, borderRadius: '8px', padding: '0.75rem 0.9rem', marginBottom: '0.85rem' }}>
                 <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={includeCrossSource}
                     onChange={e => setCrossSource(e.target.checked)}
-                    style={{ width: 16, height: 16, marginTop: 2, accentColor: '#ef4444', flexShrink: 0 }}
+                    style={{ width: 16, height: 16, marginTop: 2, accentColor: 'var(--danger)', flexShrink: 0 }}
                   />
                   <span style={{ fontSize: '0.82rem', color: '#fff', fontWeight: 700 }}>
                     Also send my Meta profile + inbox signals (cross-source enrichment)
@@ -314,13 +314,13 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                 {raw.heldRed.length} sensitive queries were withheld and {raw.flaggedAmber.length} possibly-identifying were removed automatically. But the scrub <strong>cannot detect every employer, client, or project name</strong> — those have no pattern to match. Open the payload below and make sure nothing in it identifies <em>you</em>. If it does, cancel: don't send.
               </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.6rem', fontSize: '0.8rem', color: '#fff', cursor: 'pointer', fontWeight: 600 }}>
-                <input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} style={{ width: 16, height: 16, accentColor: '#f59e0b' }} />
+                <input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} style={{ width: 16, height: 16, accentColor: 'var(--warning)' }} />
                 I've read the payload — nothing in it identifies me.
               </label>
             </div>
 
             {modelError && (
-              <div style={{ color: '#ef4444', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
+              <div style={{ color: 'var(--danger)', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
                 <AlertCircle size={14} /> {modelError}
               </div>
             )}
@@ -341,7 +341,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                 title={!reviewed ? 'Confirm you have reviewed the payload first' : undefined}
                 style={{
                   background: reviewed ? 'var(--accent)' : 'var(--border)',
-                  color: reviewed ? '#181818' : 'var(--text-muted)',
+                  color: reviewed ? 'var(--card-bg)' : 'var(--text-muted)',
                   fontSize: '0.82rem',
                   fontWeight: 700,
                   padding: '0.45rem 1rem',
@@ -373,7 +373,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
         {/* Footer */}
         <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-            Active Tier: <strong style={{ color: selectedTier === 'tier1' ? '#22c55e' : selectedTier === 'tier2' ? 'var(--accent)' : 'var(--accent)' }}>{selectedTier.toUpperCase()}</strong>
+            Active Tier: <strong style={{ color: selectedTier === 'tier1' ? 'var(--success)' : selectedTier === 'tier2' ? 'var(--accent)' : 'var(--accent)' }}>{selectedTier.toUpperCase()}</strong>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button
@@ -388,7 +388,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
               onClick={handleSaveTier}
               style={{
                 background: 'var(--accent)',
-                color: '#181818',
+                color: 'var(--card-bg)',
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 padding: '0.45rem 1rem'

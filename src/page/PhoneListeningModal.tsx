@@ -58,8 +58,8 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
 
   return (
       <div id="section-phone" className="modal-box" style={{
-        background: '#131209',
-        border: '1px solid rgba(56, 189, 248, 0.4)',
+        background: 'var(--surface-1)',
+        border: '1px solid rgba(114, 173, 214, 0.4)',
         borderRadius: '14px',
         padding: '1.5rem',
         marginBottom: '1.5rem',
@@ -82,22 +82,22 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
 
         {/* V4.1 SAFETY SURFACE AUDIT BAR */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1.25rem' }}>
-          <div style={{ background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
+          <div style={{ background: 'rgba(131, 190, 151, 0.1)', border: '1px solid rgba(131, 190, 151, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
             <div style={{ fontSize: '0.72rem', color: '#86efac', fontWeight: 700, textTransform: 'uppercase' }}>Clean Behavior Signals</div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#22c55e' }}>{rawResult.included.length} Queries</div>
+            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--success)' }}>{rawResult.included.length} Queries</div>
           </div>
 
           <div style={{ background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
             <div style={{ fontSize: '0.72rem', color: '#fde047', fontWeight: 700, textTransform: 'uppercase' }}>Flagged Orgs & Names</div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f59e0b' }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--warning)' }}>
               {rawResult.flaggedAmber.length} Flagged
               {allowedFlagged.size > 0 && <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#fde047' }}> · {allowedFlagged.size} re-included by you</span>}
             </div>
           </div>
 
-          <div style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
+          <div style={{ background: 'rgba(224, 138, 128, 0.1)', border: '1px solid rgba(224, 138, 128, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
             <div style={{ fontSize: '0.72rem', color: '#fca5a5', fontWeight: 700, textTransform: 'uppercase' }}>Withheld Sensitive</div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ef4444' }}>{rawResult.heldRed.length} Held Back</div>
+            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--danger)' }}>{rawResult.heldRed.length} Held Back</div>
           </div>
         </div>
 
@@ -114,7 +114,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
           {showReview && (
             <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {/* GREEN — goes in the prompt */}
-              <div style={{ background: 'rgba(34, 197, 94, 0.06)', border: '1px solid rgba(34, 197, 94, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
+              <div style={{ background: 'rgba(131, 190, 151, 0.06)', border: '1px solid rgba(131, 190, 151, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
                 <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#86efac', marginBottom: '0.4rem' }}>
                   IN THE PROMPT — every query below will be in what you copy:
                 </div>
@@ -141,7 +141,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
                           type="checkbox"
                           checked={allowedFlagged.has(q.toLowerCase())}
                           onChange={() => toggleFlagged(q)}
-                          style={{ accentColor: '#f59e0b', flexShrink: 0 }}
+                          style={{ accentColor: 'var(--warning)', flexShrink: 0 }}
                         />
                         <span style={{ textDecoration: allowedFlagged.has(q.toLowerCase()) ? 'none' : 'line-through' }}>{q}</span>
                       </label>
@@ -161,7 +161,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
 
               {/* RED — never included */}
               {rawResult.heldRed.length > 0 && (
-                <div style={{ background: 'rgba(239, 68, 68, 0.06)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
+                <div style={{ background: 'rgba(224, 138, 128, 0.06)', border: '1px solid rgba(224, 138, 128, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#fca5a5', marginBottom: '0.2rem' }}>
                     WITHHELD FOR YOUR PRIVACY ({rawResult.heldRed.length}) — health, named individuals, financial, political:
                   </div>
@@ -212,8 +212,8 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
 
         {/* OUTPUT B: OFFLINE VERDICT CARD */}
         <div style={{
-          background: 'rgba(56, 189, 248, 0.06)',
-          border: '1px solid rgba(56, 189, 248, 0.4)',
+          background: 'rgba(114, 173, 214, 0.06)',
+          border: '1px solid rgba(114, 173, 214, 0.4)',
           borderRadius: '12px',
           padding: '1.25rem 1.5rem',
           marginBottom: '1.5rem'
@@ -228,7 +228,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.25rem' }}>
             {verdict.bullets.map((b, i) => (
-              <div key={i} style={{ background: '#131209', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
+              <div key={i} style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.3rem' }}>
                   <strong style={{ fontSize: '0.95rem', color: 'var(--text)' }}>
                     {b.term} ({b.count} searches)
@@ -240,21 +240,21 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
                 <p style={{ fontSize: '0.83rem', color: '#cbd5e1', margin: '0.2rem 0' }}>
                   <strong>Next 2–3 Weeks:</strong> You will likely {b.next}.
                 </p>
-                <p style={{ fontSize: '0.83rem', color: '#fb923c', margin: 0, fontWeight: 600 }}>
+                <p style={{ fontSize: '0.83rem', color: 'var(--intent)', margin: 0, fontWeight: 600 }}>
                   <strong>Upcoming Ads:</strong> Expect retargeted ads for <span style={{ fontWeight: 700 }}>{b.ads}</span>.
                 </p>
               </div>
             ))}
           </div>
 
-          <p style={{ fontSize: '0.9rem', color: 'var(--text)', fontWeight: 600, lineHeight: '1.5', background: '#131209', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', margin: 0 }}>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text)', fontWeight: 600, lineHeight: '1.5', background: 'var(--surface-1)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)', margin: 0 }}>
             {verdict.conclusion}
           </p>
         </div>
 
         {/* SCREENSHOT PROOF NUDGE */}
         <div style={{
-          background: '#181818',
+          background: 'var(--card-bg)',
           border: '1px dashed var(--accent)',
           borderRadius: '12px',
           padding: '0.85rem 1.1rem',
@@ -272,7 +272,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
         </div>
 
         {/* OUTPUT A: PORTABLE AI PROMPT (RAW TIME-BUCKETED DEFAULT) */}
-        <div style={{ background: '#181818', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem' }}>
+        <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
             <div>
               <strong style={{ fontSize: '0.95rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -297,7 +297,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
                 onClick={handleCopyPrompt}
                 style={{
                   background: copiedPrompt ? 'var(--success)' : 'var(--accent)',
-                  color: '#181818',
+                  color: 'var(--card-bg)',
                   fontSize: '0.78rem',
                   fontWeight: 700,
                   padding: '0.45rem 0.85rem',

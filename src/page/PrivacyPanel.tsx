@@ -18,8 +18,8 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
   return (
     <>
     <div style={{
-      background: 'rgba(34, 197, 94, 0.06)',
-      border: '1px solid rgba(34, 197, 94, 0.3)',
+      background: 'rgba(131, 190, 151, 0.06)',
+      border: '1px solid rgba(131, 190, 151, 0.3)',
       borderRadius: '12px',
       padding: '1rem 1.25rem',
       marginTop: '2rem',
@@ -34,12 +34,12 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
           cursor: 'pointer'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4ade80', fontWeight: 700, fontSize: '0.9rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.9rem' }}>
           <ShieldCheck size={18} />
           <span>What Leaves This Page? (Inspectable Zero-Egress Privacy Policy)</span>
         </div>
         <button
-          style={{ background: 'none', border: 'none', color: '#4ade80', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.78rem' }}
+          style={{ background: 'none', border: 'none', color: 'var(--identity)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.78rem' }}
         >
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           {expanded ? 'Hide Technical Proof' : 'Inspect CSP Proof'}
@@ -52,10 +52,10 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
 
       {expanded && (
         <div style={{ background: '#000000', padding: '0.75rem', borderRadius: '6px', fontSize: '0.75rem', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
-          <div style={{ fontWeight: 700, color: '#4ade80', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+          <div style={{ fontWeight: 700, color: 'var(--identity)', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Lock size={12} /> Active Content-Security-Policy (enforced by the browser):
           </div>
-          <code style={{ color: '#cbd5e1', background: '#181818', padding: '0.2rem 0.4rem', borderRadius: '4px', display: 'block', wordBreak: 'break-all' }}>
+          <code style={{ color: '#cbd5e1', background: 'var(--card-bg)', padding: '0.2rem 0.4rem', borderRadius: '4px', display: 'block', wordBreak: 'break-all' }}>
             default-src 'self'; script-src 'self'; connect-src 'self' https://ipinfo.io https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' data:; worker-src 'self' blob:; object-src 'none'; form-action 'none'
           </code>
           <p style={{ marginTop: '0.4rem', margin: 0 }}>

@@ -17,7 +17,7 @@ export const Coverage: React.FC<CoverageProps> = ({ span, sourceCount, locationS
 
   return (
     <div style={{
-      background: '#131209',
+      background: 'var(--surface-1)',
       border: '1px solid var(--border)',
       borderRadius: '8px',
       padding: '0.65rem 1rem',

@@ -46,7 +46,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
   return (
     <div className="card">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-        <Mail color="#22c55e" size={24} />
+        <Mail color="var(--success)" size={24} />
         <h2 style={{ fontSize: '1.25rem' }}>See the Hidden Trackers in Your Email</h2>
       </div>
       <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
@@ -69,7 +69,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
           style={{ display: 'none' }}
           onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])}
         />
-        <Mail size={36} color="#22c55e" style={{ margin: '0 auto 0.5rem auto' }} />
+        <Mail size={36} color="var(--success)" style={{ margin: '0 auto 0.5rem auto' }} />
         <div>{parsing ? 'Parsing RFC822 headers in worker stream...' : 'Click or drop .mbox file here'}</div>
       </div>
 
@@ -78,8 +78,8 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
       {report && (
         <div style={{ marginTop: '1.5rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
-            <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#ef4444' }}>
+            <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--danger)' }}>
                 <AlertTriangle size={18} />
                 <strong>Tracking Pixels</strong>
               </div>
@@ -87,7 +87,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>1x1 spy pixels embedded across {report.totalMessagesProcessed} emails</p>
             </div>
 
-            <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+            <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)' }}>
                 <Link2 size={18} />
                 <strong>Redirect Tracking Links</strong>
@@ -119,7 +119,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
             );
           })()}
 
-          <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+          <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
             <strong style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Actual ESP Senders Behind Your Mail (Top {Math.min(report.dkimVendorsRanked.length, 25)} by DKIM):</strong>
             <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {report.dkimVendorsRanked.slice(0, 25).map(([domain, count]) => (

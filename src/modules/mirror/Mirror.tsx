@@ -44,7 +44,7 @@ export const MirrorModule: React.FC = () => {
 
       {/* PRIMARY: location / IP — the part a real person cares about */}
       {!ipData ? (
-        <div style={{ background: '#131209', border: '1px solid var(--border)', borderRadius: '10px', padding: '1.25rem', textAlign: 'center' }}>
+        <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '10px', padding: '1.25rem', textAlign: 'center' }}>
           <MapPin size={28} color="var(--accent)" style={{ margin: '0 auto 0.5rem' }} />
           <p style={{ fontSize: '0.95rem', color: '#e0f2fe', margin: '0 auto 0.85rem', maxWidth: '46ch' }}>
             From your connection alone — no login, no permission pop-up — a site can look up your location and internet provider. See what this page can find on you:
@@ -55,7 +55,7 @@ export const MirrorModule: React.FC = () => {
           {ipError && <p style={{ color: 'var(--danger)', marginTop: '0.75rem', fontSize: '0.85rem' }}>Couldn't reach the lookup service: {ipError}</p>}
         </div>
       ) : (
-        <div style={{ background: 'rgba(56, 189, 248, 0.06)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '10px', padding: '1.25rem' }}>
+        <div style={{ background: 'rgba(114, 173, 214, 0.06)', border: '1px solid rgba(114, 173, 214, 0.35)', borderRadius: '10px', padding: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>
             <MapPin size={15} /> This page just found you here
           </div>
@@ -97,14 +97,14 @@ export const MirrorModule: React.FC = () => {
             None of these are secret, and each is boring on its own — but combined they make a fingerprint (~{telemetry.estimatedEntropyBits} bits of it) unique enough to recognize you across sites <em>even with cookies turned off</em>.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
-            <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+            <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
               <div>CPU cores: <span style={{ color: '#fff' }}>{telemetry.cores}</span></div>
               <div>Device RAM: <span style={{ color: '#fff' }}>{telemetry.memoryGb ? `${telemetry.memoryGb} GB` : 'Hidden'}</span></div>
               <div>Screen: <span style={{ color: '#fff' }}>{telemetry.screenResolution} ({telemetry.colorDepth}-bit @ {telemetry.devicePixelRatio}x)</span></div>
               <div>Timezone: <span style={{ color: '#fff' }}>{telemetry.timezone}</span></div>
               <div>Graphics: <span style={{ color: '#fff' }}>{telemetry.gpuRenderer || 'WebGL masked'}</span></div>
             </div>
-            <div style={{ background: '#181818', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+            <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
               <div>Canvas signature: <code style={{ color: 'var(--accent)' }}>{telemetry.canvasHash}</code></div>
               <div>Audio signature: <code style={{ color: 'var(--accent)' }}>{telemetry.audioHash}</code></div>
               <div>Platform: <span style={{ color: '#fff' }}>{telemetry.platform}</span></div>
