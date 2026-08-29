@@ -53,7 +53,9 @@ import {
   Merge,
   MicOff,
   Copy,
-  Zap
+  Zap,
+  AlertTriangle,
+  Lock as LockIcon
 } from 'lucide-react';
 
 export interface MetaParsedResult {
@@ -482,12 +484,13 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
       {/* Drop Zone */}
       <div
         className="drop-zone"
-        onClick={() => fileInputRef.current?.click()}
-        onDragOver={e => e.preventDefault()}
+        onClick={parsing ? undefined : () => fileInputRef.current?.click()}
+        onDragOver={e => { if (!parsing) e.preventDefault(); }}
         onDrop={e => {
           e.preventDefault();
-          if (e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files);
+          if (!parsing && e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files);
         }}
+        style={parsing ? { cursor: 'default', borderStyle: 'solid', background: 'var(--surface-1)' } : undefined}
       >
         <input
           type="file"
@@ -497,16 +500,44 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           style={{ display: 'none' }}
           onChange={e => e.target.files && e.target.files.length > 0 && handleFiles(e.target.files)}
         />
-        <FolderArchive size={36} color="var(--accent)" style={{ margin: '0 auto 0.5rem auto' }} />
-        <div style={{ fontSize: '1rem', fontWeight: 600 }}>
-          {parsing ? parsingStatus : 'Click or drop Instagram, Facebook, or Google Takeout .zip archive(s) here'}
-        </div>
-        <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-          Supports multiple ZIP uploads at once or adding archives sequentially.
-        </p>
+
+        {parsing ? (
+          /* Loading — a considered state for archives that can run 1GB+/minutes.
+             The wait is turned into a trust moment: nothing is uploading. */
+          <div style={{ maxWidth: '380px', margin: '0 auto' }}>
+            <FolderArchive size={30} color="var(--accent)" className="softpulse" style={{ margin: '0 auto 0.75rem' }} />
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem', color: 'var(--text)', letterSpacing: '0.01em', minHeight: '1.2em' }}>
+              {parsingStatus || 'Reading your archive…'}
+            </div>
+            <div className="progress-track" style={{ margin: '0.9rem auto 0.65rem' }}><span /></div>
+            <p style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+              <LockIcon size={12} color="var(--identity)" /> Reading it right here in your browser — nothing is uploading.
+            </p>
+          </div>
+        ) : (
+          <>
+            <FolderArchive size={34} color="var(--accent)" style={{ margin: '0 auto 0.6rem auto' }} />
+            <div style={{ fontSize: '1rem', fontWeight: 600 }}>
+              Click or drop your Instagram, Facebook, or Google Takeout <code>.zip</code>
+            </div>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-faint)', marginTop: '0.4rem' }}>
+              multiple archives ok · nothing leaves your browser
+            </p>
+          </>
+        )}
       </div>
 
-      {error && <p style={{ color: 'var(--danger)', marginTop: '1rem' }}>{error}</p>}
+      {error && (
+        <div style={{ marginTop: '1rem', display: 'flex', gap: '0.7rem', background: 'rgba(224, 138, 128, 0.06)', border: '1px solid rgba(224, 138, 128, 0.3)', borderRadius: '10px', padding: '0.9rem 1.1rem' }}>
+          <AlertTriangle size={18} color="var(--exposure)" style={{ flexShrink: 0, marginTop: '0.1rem' }} />
+          <div>
+            <div style={{ color: 'var(--text)', fontWeight: 500, fontSize: '0.9rem' }}>{error}</div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.3rem', lineHeight: 1.5 }}>
+              Make sure it’s the <code>.zip</code> straight from Google Takeout or Meta — not unzipped, and not a different archive. New here? The step-by-step guide is just below.
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* First-timer funnel: the biggest growth risk is "go make an export and
           come back." A guided wizard + while-you-wait re-engagement replaces the

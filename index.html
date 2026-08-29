@@ -147,6 +147,14 @@
       @keyframes flashRing { 0% { box-shadow: 0 0 0 0 rgba(231,226,212,0.0); } 15% { box-shadow: 0 0 0 3px rgba(231,226,212,0.5); } 100% { box-shadow: 0 0 0 0 rgba(231,226,212,0.0); } }
       .flash { animation: flashRing 1.6s ease-out; border-radius: 10px; }
 
+      /* Loading — a single, calm indeterminate bar (the parse is phase-based,
+         not a percentage). One orchestrated motion, not scattered spinners. */
+      @keyframes indeterminate { 0% { transform: translateX(-120%); } 100% { transform: translateX(360%); } }
+      .progress-track { height: 3px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+      .progress-track > span { display: block; height: 100%; width: 30%; background: var(--accent); border-radius: 3px; animation: indeterminate 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+      @keyframes softpulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      .softpulse { animation: softpulse 1.8s ease-in-out infinite; }
+
       /* First-paint reveal for top-level module cards. */
       .reveal { opacity: 0; transform: translateY(12px); }
       .reveal.revealed {
@@ -168,6 +176,9 @@
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; animation: none !important; }
         .reveal { opacity: 1 !important; transform: none !important; }
+        /* keep the loading bar meaningful without motion */
+        .progress-track > span { animation: none !important; width: 100% !important; transform: none !important; opacity: 0.85; }
+        .softpulse { opacity: 1 !important; }
       }
 
       /* Report export: print as clean light-on-white, fully client-side. */
