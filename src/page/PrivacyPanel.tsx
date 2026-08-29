@@ -55,7 +55,7 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
           <div style={{ fontWeight: 700, color: 'var(--identity)', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <Lock size={12} /> Active Content-Security-Policy (enforced by the browser):
           </div>
-          <code style={{ color: '#cbd5e1', background: 'var(--card-bg)', padding: '0.2rem 0.4rem', borderRadius: '4px', display: 'block', wordBreak: 'break-all' }}>
+          <code style={{ color: 'var(--text-muted)', background: 'var(--card-bg)', padding: '0.2rem 0.4rem', borderRadius: '4px', display: 'block', wordBreak: 'break-all' }}>
             default-src 'self'; script-src 'self'; connect-src 'self' https://ipinfo.io https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' data:; worker-src 'self' blob:; object-src 'none'; form-action 'none'
           </code>
           <p style={{ marginTop: '0.4rem', margin: 0 }}>
@@ -88,7 +88,7 @@ export const PrivacyPanel: React.FC<PrivacyPanelProps> = ({ openProofSignal }) =
       </div>
 
       {legalExpanded && (
-        <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+        <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
           <p><strong style={{ color: 'var(--text)' }}>Inferences, not facts.</strong> Everything this tool shows you — personas, intents, predictions, "what advertisers know" — is an <strong>inference</strong> reconstructed from your own export, the same way an ad network would guess. Predictions are illustrations of what your data makes guessable, not certainties, and nothing here is a statement about what any company actually knows or does.</p>
           <p><strong style={{ color: 'var(--text)' }}>Not affiliated.</strong> This tool is not affiliated with, endorsed by, or connected to Google, Meta, Anthropic, OpenAI, or any other company named in your data or in the interface. Product names appear only to describe your export's contents.</p>
           <p><strong style={{ color: 'var(--text)' }}>Your data, your device.</strong> Archives are parsed in your browser's memory and never uploaded, stored, or logged by this tool. There are no accounts, cookies, or persistence of any kind. If you use Tier 2 (copy a prompt) or Tier 3 (your own API key), you are choosing to send the previewed, scrubbed text to the AI provider you selected — their data-handling terms then apply to that text. The scrub is a best-effort safeguard, not a guarantee; the review screen exists so you can read every query before anything leaves.</p>

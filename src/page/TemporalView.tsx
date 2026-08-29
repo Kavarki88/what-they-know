@@ -31,7 +31,7 @@ export const TemporalView: React.FC<TemporalViewProps> = ({ inferences }) => {
               <span>{inf.label}</span>
               <span style={{ color: 'var(--accent)' }}>{inf.count.toLocaleString()} volume</span>
             </div>
-            <div style={{ background: '#1f1f1f', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
+            <div style={{ background: 'var(--surface-3)', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
               <div
                 style={{
                   background: 'var(--accent)',

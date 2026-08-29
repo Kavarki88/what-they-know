@@ -178,7 +178,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: '1.4', margin: '0 0 0.75rem 0' }}>
               100% local browser execution. Zero data leaves your device. Uses local heuristic fallback for intent cards.
             </p>
-            <span style={{ fontSize: '0.72rem', background: '#14532d', color: '#86efac', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.72rem', background: 'var(--surface-3)', color: 'var(--text-muted)', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
               Zero-Egress Guaranteed
             </span>
           </div>
@@ -202,7 +202,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: '1.4', margin: '0 0 0.75rem 0' }}>
               Generates a PII-scrubbed portable prompt for you to copy & paste into ChatGPT, Claude, or Gemini yourself.
             </p>
-            <span style={{ fontSize: '0.72rem', background: '#581c87', color: '#f3e8ff', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.72rem', background: 'var(--surface-3)', color: 'var(--text-muted)', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
               User Transport (Zero Infra)
             </span>
           </div>
@@ -226,7 +226,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: '1.4', margin: '0 0 0.75rem 0' }}>
               Connect your BYOK API Key. Sends PII-scrubbed payload directly from your browser & renders clean model cards.
             </p>
-            <span style={{ fontSize: '0.72rem', background: '#075985', color: '#e0f2fe', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.72rem', background: 'var(--surface-3)', color: 'var(--text-muted)', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
               Opt-In BYOK API Model
             </span>
           </div>
@@ -234,7 +234,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
 
         {/* TIER 3 SETUP PANEL */}
         {selectedTier === 'tier3' && (
-          <div style={{ background: 'var(--card-bg)', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+          <div style={{ background: 'var(--card-bg)', border: '1px solid var(--accent-hover)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
             <strong style={{ fontSize: '0.95rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.75rem' }}>
               <Key size={16} /> Tier 3 Client-Side BYOK Key Configuration
             </strong>
@@ -246,7 +246,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                 style={{
                   background: 'var(--surface-1)',
                   border: '1px solid var(--border)',
-                  color: '#fff',
+                  color: 'var(--text)',
                   borderRadius: '6px',
                   padding: '0.45rem 0.75rem',
                   fontSize: '0.82rem',
@@ -268,7 +268,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                   minWidth: '240px',
                   background: 'var(--surface-1)',
                   border: '1px solid var(--border)',
-                  color: '#fff',
+                  color: 'var(--text)',
                   borderRadius: '6px',
                   padding: '0.45rem 0.75rem',
                   fontSize: '0.82rem',
@@ -291,29 +291,29 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                     onChange={e => setCrossSource(e.target.checked)}
                     style={{ width: 16, height: 16, marginTop: 2, accentColor: 'var(--danger)', flexShrink: 0 }}
                   />
-                  <span style={{ fontSize: '0.82rem', color: '#fff', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.82rem', color: 'var(--text)', fontWeight: 700 }}>
                     Also send my Meta profile + inbox signals (cross-source enrichment)
                   </span>
                 </label>
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.5, marginTop: '0.4rem' }}>
                   Off by default. Turning this on adds, to what leaves your device:
-                  {metaInferences.length > 0 && <> your <strong style={{ color: '#e5e7eb' }}>advertiser-inferred demographics</strong> (age, income band, education, relationship status)</>}
-                  {advertisers.length > 0 && <>, a sample of the <strong style={{ color: '#e5e7eb' }}>{advertisers.length.toLocaleString()} brands that hold your contact info</strong></>}
-                  {inboxReport && <>, and the <strong style={{ color: '#e5e7eb' }}>email services / senders behind your inbox</strong></>}
-                  . This is a far more <strong style={{ color: '#fca5a5' }}>identifying</strong> picture than searches alone — it's who you are, not just what you're doing. Sensitive-category items and your own email address are still stripped, but only enable this if you're comfortable sending demographics and brand relationships to {PROVIDER_DEFAULTS[provider].label.split(' (')[0]}.
+                  {metaInferences.length > 0 && <> your <strong style={{ color: 'var(--text)' }}>advertiser-inferred demographics</strong> (age, income band, education, relationship status)</>}
+                  {advertisers.length > 0 && <>, a sample of the <strong style={{ color: 'var(--text)' }}>{advertisers.length.toLocaleString()} brands that hold your contact info</strong></>}
+                  {inboxReport && <>, and the <strong style={{ color: 'var(--text)' }}>email services / senders behind your inbox</strong></>}
+                  . This is a far more <strong style={{ color: 'var(--exposure)' }}>identifying</strong> picture than searches alone — it's who you are, not just what you're doing. Sensitive-category items and your own email address are still stripped, but only enable this if you're comfortable sending demographics and brand relationships to {PROVIDER_DEFAULTS[provider].label.split(' (')[0]}.
                 </div>
               </div>
             )}
 
             {/* REVIEW GATE — this is the moment data leaves the device (v4.1 §4). */}
             <div style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '8px', padding: '0.75rem 0.9rem', marginBottom: '0.85rem' }}>
-              <div style={{ fontSize: '0.8rem', color: '#fde047', fontWeight: 700, marginBottom: '0.3rem' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--warning)', fontWeight: 700, marginBottom: '0.3rem' }}>
                 This is the moment {raw.included.length} queries leave your device. Read them first.
               </div>
-              <div style={{ fontSize: '0.76rem', color: '#e5e7eb', lineHeight: 1.5 }}>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text)', lineHeight: 1.5 }}>
                 {raw.heldRed.length} sensitive queries were withheld and {raw.flaggedAmber.length} possibly-identifying were removed automatically. But the scrub <strong>cannot detect every employer, client, or project name</strong> — those have no pattern to match. Open the payload below and make sure nothing in it identifies <em>you</em>. If it does, cancel: don't send.
               </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.6rem', fontSize: '0.8rem', color: '#fff', cursor: 'pointer', fontWeight: 600 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.6rem', fontSize: '0.8rem', color: 'var(--text)', cursor: 'pointer', fontWeight: 600 }}>
                 <input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} style={{ width: 16, height: 16, accentColor: 'var(--warning)' }} />
                 I've read the payload — nothing in it identifies me.
               </label>
@@ -362,7 +362,7 @@ export const PrivacyTierModal: React.FC<PrivacyTierModalProps> = ({
                 <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent)', marginBottom: '0.3rem' }}>
                   Exact PII-Scrubbed Payload Sent to Model API:
                 </div>
-                <pre style={{ fontSize: '0.72rem', color: '#cbd5e1', margin: 0, whiteSpace: 'pre-wrap' }}>
+                <pre style={{ fontSize: '0.72rem', color: 'var(--text-muted)', margin: 0, whiteSpace: 'pre-wrap' }}>
                   {JSON.stringify(payload, null, 2)}
                 </pre>
               </div>

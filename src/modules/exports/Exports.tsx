@@ -537,8 +537,8 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 <span
                   key={a.id}
                   style={{
-                    background: '#1f1f1f',
-                    color: '#f1f5f9',
+                    background: 'var(--surface-3)',
+                    color: 'var(--text)',
                     border: '1px solid var(--border)',
                     padding: '0.25rem 0.6rem',
                     borderRadius: '6px',
@@ -575,7 +575,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             <button
               className="btn btn-outline"
               onClick={clearAllArchives}
-              style={{ fontSize: '0.78rem', padding: '0.4rem 0.75rem', color: 'var(--danger)', borderColor: '#7f1d1d', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+              style={{ fontSize: '0.78rem', padding: '0.4rem 0.75rem', color: 'var(--danger)', borderColor: 'var(--surface-3)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
             >
               <Trash2 size={14} /> Clear All
             </button>
@@ -604,7 +604,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', background: 'rgba(114, 173, 214, 0.06)', border: '1px solid rgba(114, 173, 214, 0.3)', borderRadius: '12px', padding: '0.85rem 1.1rem', marginBottom: '1.25rem', cursor: 'pointer' }}
             >
               <MapPin size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
-              <p style={{ fontSize: '0.88rem', color: '#e0f2fe', margin: 0, lineHeight: 1.5 }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
                 From your IP alone, a website already places you in your metro.{' '}
                 <strong style={{ color: 'var(--text)' }}>
                   Your own Google data gets far closer — down to {derivedHome.precision === 'address' ? 'a single street' : derivedHome.precise}.
@@ -663,7 +663,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             <h3 style={{ fontSize: '1.15rem', color: 'var(--text)', margin: '0 0 0.4rem' }}>
               Watch an AI figure you out from your own searches
             </h3>
-            <p style={{ fontSize: '0.9rem', color: '#e0f2fe', margin: '0 0 1rem', maxWidth: '62ch', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: '0 0 1rem', maxWidth: '62ch', lineHeight: 1.5 }}>
               This is the part that lands: hand a PII-scrubbed slice of your history to an AI and watch it reconstruct your plans, your habits, and why your phone <em>feels</em> like it's listening. You read exactly what leaves before anything is sent. The detailed breakdown below is optional — this is the point.
             </p>
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -679,7 +679,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 className="btn"
                 onClick={openPhone}
                 title="Opens the reviewed, PII-scrubbed prompt — you read every query before anything is copied."
-                style={{ background: '#1f1f1f', color: 'var(--text)', border: '1px solid var(--border)', fontWeight: 700, fontSize: '0.9rem', padding: '0.65rem 1.25rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}
+                style={{ background: 'var(--surface-3)', color: 'var(--text)', border: '1px solid var(--border)', fontWeight: 700, fontSize: '0.9rem', padding: '0.65rem 1.25rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}
               >
                 <Copy size={18} />
                 <span>Copy the Scrubbed Prompt for Any AI →</span>
@@ -708,7 +708,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 border: '1px solid var(--border)',
                 borderRadius: '8px',
                 padding: '0.6rem 0.75rem 0.6rem 2.25rem',
-                color: '#fff',
+                color: 'var(--text)',
                 fontSize: '0.85rem',
                 outline: 'none'
               }}
@@ -751,7 +751,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                     Model-Discovered Cross-Signal Inferences:
                   </div>
                   {modelResult.hiddenInferences.map((inf, i) => (
-                    <div key={i} style={{ fontSize: '0.83rem', color: '#e2e8f0', marginBottom: '0.25rem' }}>
+                    <div key={i} style={{ fontSize: '0.83rem', color: 'var(--text)', marginBottom: '0.25rem' }}>
                       • {inf}
                     </div>
                   ))}
@@ -772,7 +772,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                         <div style={{ fontSize: '0.78rem', color: 'var(--accent)', fontWeight: 600, marginBottom: '0.3rem' }}>
                           Stage: {mi.stage}
                         </div>
-                        <p style={{ fontSize: '0.8rem', color: '#cbd5e1', margin: '0.2rem 0' }}>
+                        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.2rem 0' }}>
                           <strong>Prediction:</strong> {mi.prediction}
                         </p>
                         <p style={{ fontSize: '0.78rem', color: 'var(--intent)', margin: 0 }}>
@@ -842,7 +842,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               {/* MINOR COLLAPSED RECENT ACTIVITY LINE */}
               {minorIntents.length > 0 && (
                 <div style={{ marginTop: '0.85rem', background: 'var(--surface-1)', padding: '0.65rem 0.85rem', borderRadius: '6px', border: '1px solid var(--border)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  <strong style={{ color: '#fed7aa' }}>Also active recently: </strong>
+                  <strong style={{ color: 'var(--text-muted)' }}>Also active recently: </strong>
                   {minorIntents.map((item, idx) => (
                     <span key={idx}>
                       <strong style={{ color: 'var(--text)' }}>{displayTitle(item.term)}</strong> ({item.recentCount} queries){idx < minorIntents.length - 1 ? ' · ' : ''}
@@ -909,8 +909,8 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                     ✅ Cross-Confirmed Traits ({fusedResult.corroborations.length}):
                   </div>
                   {fusedResult.corroborations.map((c, i) => (
-                    <div key={i} style={{ fontSize: '0.82rem', color: '#e0f2fe' }}>
-                      • <strong>{c.trait}</strong> — <span style={{ color: '#e0f2fe' }}>{c.metaProof}</span> corroborates <span style={{ color: '#e0f2fe' }}>{c.googleProof}</span>.
+                    <div key={i} style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                      • <strong>{c.trait}</strong> — <span style={{ color: 'var(--text-muted)' }}>{c.metaProof}</span> corroborates <span style={{ color: 'var(--text-muted)' }}>{c.googleProof}</span>.
                     </div>
                   ))}
                 </div>
@@ -997,10 +997,10 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 {googleInferences.filter(inferenceMatchesSearch).map((inf, i) => (
                   <div key={i} style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.85rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                      <strong style={{ fontSize: '0.88rem', color: inf.sensitive ? '#f43f5e' : 'var(--text)' }}>
+                      <strong style={{ fontSize: '0.88rem', color: inf.sensitive ? 'var(--exposure)' : 'var(--text)' }}>
                         {inf.label}
                       </strong>
-                      <span style={{ fontSize: '0.75rem', background: '#1f1f1f', color: 'var(--accent)', padding: '0.15rem 0.4rem', borderRadius: '4px', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.75rem', background: 'var(--surface-3)', color: 'var(--accent)', padding: '0.15rem 0.4rem', borderRadius: '4px', fontWeight: 700 }}>
                         {inf.count} hits
                       </span>
                     </div>
@@ -1017,7 +1017,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                       <div style={{ marginTop: '0.6rem', background: '#000000', padding: '0.5rem', borderRadius: '6px', fontSize: '0.75rem', border: '1px solid var(--border)' }}>
                         <div style={{ fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.3rem' }}>Receipts Evidence (Newest First):</div>
                         {inf.evidence.map((ev, idx) => (
-                          <div key={idx} style={{ color: '#cbd5e1', marginBottom: '0.2rem' }}>
+                          <div key={idx} style={{ color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
                             • <span style={{ color: 'var(--accent)' }}>[{ev.source}{formatDateBadge(ev.time) ? ` · ${formatDateBadge(ev.time)}` : ''}]</span> {ev.text}
                           </div>
                         ))}
@@ -1051,7 +1051,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                   <Eye size={12} /> {showPiiDetails ? 'Mask Identifiers' : 'Unmask Local PII'}
                 </button>
               </div>
-              <p style={{ fontSize: '0.85rem', color: '#e0f2fe', lineHeight: '1.5' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>
                 Your search history contains <strong>{googlePii.email?.length || 0} email addresses</strong>, <strong>{googlePii.address?.length || 0} street addresses</strong>, and <strong>{(googlePii.tracking?.length || 0) + (googlePii.longnum?.length || 0)} tracking/order numbers</strong>. Every single one stayed on your machine — zero data was uploaded anywhere.
               </p>
 
@@ -1093,13 +1093,13 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
               {/* 🎬 WATCHED VIDEOS */}
               <div style={{ marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fecaca', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
                   <Tv size={14} /> What You've Watched Lately ({ytWatchedList.length} Top Video Channels)
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {ytWatchedList.map(([ch, count], i) => (
-                    <span key={i} className="tag" style={{ background: '#7f1d1d', color: '#fecaca', border: '1px solid #991b1b', padding: '0.3rem 0.65rem' }}>
-                      {ch} <strong style={{ color: '#fff' }}>({count})</strong>
+                    <span key={i} className="tag" style={{ background: 'var(--surface-3)', color: 'var(--text-muted)', border: '1px solid var(--border)', padding: '0.3rem 0.65rem' }}>
+                      {ch} <strong style={{ color: 'var(--text)' }}>({count})</strong>
                     </span>
                   ))}
                 </div>
@@ -1108,13 +1108,13 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               {/* 🎵 LISTENED MUSIC */}
               {ytListenedList.length > 0 && (
                 <div style={{ borderTop: '1px solid rgba(224, 138, 128, 0.3)', paddingTop: '0.75rem' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#e0f2fe', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
                     <Music size={14} /> What You've Listened To Lately ({ytListenedList.length} Top Music Artists)
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                     {ytListenedList.map(([artist, count], i) => (
-                      <span key={i} className="tag" style={{ background: '#581c87', color: '#f3e8ff', border: '1px solid #7e22ce', padding: '0.3rem 0.65rem' }}>
-                        {artist} <strong style={{ color: '#fff' }}>({count})</strong>
+                      <span key={i} className="tag" style={{ background: 'var(--surface-3)', color: 'var(--text-muted)', border: '1px solid var(--border)', padding: '0.3rem 0.65rem' }}>
+                        {artist} <strong style={{ color: 'var(--text)' }}>({count})</strong>
                       </span>
                     ))}
                   </div>
@@ -1143,7 +1143,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               {googleTopPlaces.travel.length > 0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.85rem' }}>
                   {filterItems(googleTopPlaces.travel.map(([p]) => p)).map((place, i) => (
-                    <span key={i} className="tag" style={{ background: '#14532d', color: '#86efac', border: '1px solid #15803d' }}>
+                    <span key={i} className="tag" style={{ background: 'var(--surface-3)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                       {place}
                     </span>
                   ))}
@@ -1180,7 +1180,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.6rem' }}>
                     <MapPin size={16} /> From a metro to a {derivedHome.precision === 'address' ? 'single address' : 'specific suburb'}
                   </div>
-                  <p style={{ fontSize: '0.86rem', color: '#dcdcdc', lineHeight: 1.6, margin: '0 0 0.6rem' }}>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text)', lineHeight: 1.6, margin: '0 0 0.6rem' }}>
                     Your internet connection alone already puts you in your metro area — you saw that at the top of the page.{' '}
                     {derivedHome.precision === 'address' ? (
                       <>Your Google export goes further: it pins a street-level address in your home area — <strong style={{ color: 'var(--text)' }}>{derivedHome.precise}</strong> — the kind of pinpoint an ad network can geo-target, a whole world tighter than a metro.</>
@@ -1207,7 +1207,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 12. LOCATION STATE UX (ON-DEVICE TIMELINE NOTICE) */}
           {hasGoogle && canPopulate('google', 'locations') && (
-            <div style={{ background: 'var(--card-bg)', border: '1px solid #15803d', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
                 <MapPin size={18} />
                 <span>Google Location History (GPS Trajectory Trail)</span>
@@ -1215,11 +1215,11 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
               {googleLocationState === 'on-device' ? (
                 <div style={{ background: 'rgba(234, 179, 8, 0.1)', border: '1px solid rgba(234, 179, 8, 0.3)', borderRadius: '8px', padding: '1rem', marginTop: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#eab308', fontWeight: 700, fontSize: '0.88rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--warning)', fontWeight: 700, fontSize: '0.88rem' }}>
                     <Lock size={16} />
                     <span>Your location trail is encrypted on your phone</span>
                   </div>
-                  <p style={{ fontSize: '0.83rem', color: '#fef08a', marginTop: '0.4rem', lineHeight: '1.5' }}>
+                  <p style={{ fontSize: '0.83rem', color: 'var(--warning)', marginTop: '0.4rem', lineHeight: '1.5' }}>
                     Google moved your Timeline to encrypted storage on your device, so your GPS trail isn't in this cloud export — a good privacy default.
                   </p>
                   <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
@@ -1259,7 +1259,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      background: '#1f1f1f',
+                      background: 'var(--surface-3)',
                       border: '1px solid var(--border)',
                       padding: '0.35rem 0.75rem',
                       borderRadius: '9999px',
@@ -1285,7 +1285,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                 {featuredShowcaseAdvertisers.filter(b => matchesSearch(b.display)).map((brandEntity, i) => (
-                  <span key={i} className="tag" style={{ background: 'rgba(114, 173, 214, 0.15)', color: '#e0f2fe', border: '1px solid rgba(114, 173, 214, 0.3)', padding: '0.35rem 0.75rem' }}>
+                  <span key={i} className="tag" style={{ background: 'rgba(114, 173, 214, 0.15)', color: 'var(--text-muted)', border: '1px solid rgba(114, 173, 214, 0.3)', padding: '0.35rem 0.75rem' }}>
                     {brandEntity.display}
                   </span>
                 ))}
@@ -1295,7 +1295,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
 
           {/* 15. SEARCH HISTORY VAULT (RAW MATERIAL DOWN BOTTOM) */}
           {hasGoogle && googleSearchQueries.length > 0 && canPopulate('google', 'searchHistory') && (
-            <div style={{ background: 'var(--card-bg)', border: '1px solid #0284c7', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
+            <div style={{ background: 'var(--card-bg)', border: '1px solid var(--accent-hover)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                 <div>
                   <strong style={{ fontSize: '1rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -1316,7 +1316,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 <div style={{ marginTop: '1rem', maxHeight: '300px', overflowY: 'auto', background: 'var(--surface-1)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                     {filterItems(googleSearchQueries).map((q, i) => (
-                      <span key={i} className="tag" style={{ background: '#075985', color: '#e0f2fe', border: '1px solid #0369a1' }}>
+                      <span key={i} className="tag" style={{ background: 'var(--surface-3)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                         {q}
                       </span>
                     ))}

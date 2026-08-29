@@ -83,20 +83,20 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
         {/* V4.1 SAFETY SURFACE AUDIT BAR */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '0.75rem', marginBottom: '1.25rem' }}>
           <div style={{ background: 'rgba(131, 190, 151, 0.1)', border: '1px solid rgba(131, 190, 151, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
-            <div style={{ fontSize: '0.72rem', color: '#86efac', fontWeight: 700, textTransform: 'uppercase' }}>Clean Behavior Signals</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>Clean Behavior Signals</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--success)' }}>{rawResult.included.length} Queries</div>
           </div>
 
           <div style={{ background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
-            <div style={{ fontSize: '0.72rem', color: '#fde047', fontWeight: 700, textTransform: 'uppercase' }}>Flagged Orgs & Names</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--warning)', fontWeight: 700, textTransform: 'uppercase' }}>Flagged Orgs & Names</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--warning)' }}>
               {rawResult.flaggedAmber.length} Flagged
-              {allowedFlagged.size > 0 && <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#fde047' }}> · {allowedFlagged.size} re-included by you</span>}
+              {allowedFlagged.size > 0 && <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--warning)' }}> · {allowedFlagged.size} re-included by you</span>}
             </div>
           </div>
 
           <div style={{ background: 'rgba(224, 138, 128, 0.1)', border: '1px solid rgba(224, 138, 128, 0.3)', borderRadius: '8px', padding: '0.65rem 0.85rem' }}>
-            <div style={{ fontSize: '0.72rem', color: '#fca5a5', fontWeight: 700, textTransform: 'uppercase' }}>Withheld Sensitive</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--exposure)', fontWeight: 700, textTransform: 'uppercase' }}>Withheld Sensitive</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--danger)' }}>{rawResult.heldRed.length} Held Back</div>
           </div>
         </div>
@@ -115,7 +115,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
             <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {/* GREEN — goes in the prompt */}
               <div style={{ background: 'rgba(131, 190, 151, 0.06)', border: '1px solid rgba(131, 190, 151, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#86efac', marginBottom: '0.4rem' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
                   IN THE PROMPT — every query below will be in what you copy:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', maxHeight: '160px', overflowY: 'auto' }}>
@@ -128,7 +128,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
               {/* AMBER — removed by default, per-query re-include */}
               {rawResult.flaggedAmber.length > 0 && (
                 <div style={{ background: 'rgba(245, 158, 11, 0.06)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#fde047', marginBottom: '0.2rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--warning)', marginBottom: '0.2rem' }}>
                     REMOVED — these might identify you (employer, client, a named person):
                   </div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
@@ -136,7 +136,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', maxHeight: '160px', overflowY: 'auto' }}>
                     {rawResult.flaggedAmber.map((q, i) => (
-                      <label key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.78rem', color: allowedFlagged.has(q.toLowerCase()) ? '#fef08a' : '#a8a29e', cursor: 'pointer' }}>
+                      <label key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.78rem', color: allowedFlagged.has(q.toLowerCase()) ? 'var(--warning)' : 'var(--text-muted)', cursor: 'pointer' }}>
                         <input
                           type="checkbox"
                           checked={allowedFlagged.has(q.toLowerCase())}
@@ -162,7 +162,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
               {/* RED — never included */}
               {rawResult.heldRed.length > 0 && (
                 <div style={{ background: 'rgba(224, 138, 128, 0.06)', border: '1px solid rgba(224, 138, 128, 0.3)', borderRadius: '8px', padding: '0.75rem 0.85rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#fca5a5', marginBottom: '0.2rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--exposure)', marginBottom: '0.2rem' }}>
                     WITHHELD FOR YOUR PRIVACY ({rawResult.heldRed.length}) — health, named individuals, financial, political:
                   </div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
@@ -170,7 +170,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', maxHeight: '120px', overflowY: 'auto' }}>
                     {rawResult.heldRed.map((q, i) => (
-                      <span key={i} className="tag" style={{ background: '#450a0a', color: '#fecaca', border: '1px solid #7f1d1d', fontSize: '0.72rem' }}>{q}</span>
+                      <span key={i} className="tag" style={{ background: 'var(--surface-3)', color: 'var(--text-muted)', border: '1px solid var(--surface-3)', fontSize: '0.72rem' }}>{q}</span>
                     ))}
                   </div>
                 </div>
@@ -192,14 +192,14 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
           gap: '0.75rem',
           flexWrap: 'wrap'
         }}>
-          <div style={{ flex: 1, fontSize: '0.8rem', color: '#fef08a' }}>
-            <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#eab308', marginBottom: '0.2rem' }}>
+          <div style={{ flex: 1, fontSize: '0.8rem', color: 'var(--warning)' }}>
+            <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--warning)', marginBottom: '0.2rem' }}>
               <AlertTriangle size={14} />
               <span>Sensitive Traits Control</span>
             </div>
             Include sensitive inferences (health, political)? Excluded by default so you never share sensitive traits externally.
           </div>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600, color: '#fff' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text)' }}>
             <input
               type="checkbox"
               checked={includeSensitive}
@@ -222,7 +222,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
             <Sparkles size={18} /> {verdict.headline}
           </h3>
 
-          <p style={{ fontSize: '0.88rem', color: '#e0f2fe', lineHeight: '1.5', marginBottom: '1rem' }}>
+          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5', marginBottom: '1rem' }}>
             In the last month, your own search activity revealed your future intentions far better than a microphone ever could:
           </p>
 
@@ -233,11 +233,11 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
                   <strong style={{ fontSize: '0.95rem', color: 'var(--text)' }}>
                     {b.term} ({b.count} searches)
                   </strong>
-                  <span style={{ fontSize: '0.72rem', background: '#0284c7', color: '#fff', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.72rem', background: 'var(--accent-hover)', color: 'var(--text)', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700 }}>
                     Predicted Action
                   </span>
                 </div>
-                <p style={{ fontSize: '0.83rem', color: '#cbd5e1', margin: '0.2rem 0' }}>
+                <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', margin: '0.2rem 0' }}>
                   <strong>Next 2–3 Weeks:</strong> You will likely {b.next}.
                 </p>
                 <p style={{ fontSize: '0.83rem', color: 'var(--intent)', margin: 0, fontWeight: 600 }}>
@@ -263,7 +263,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
           alignItems: 'center',
           gap: '0.75rem',
           fontSize: '0.82rem',
-          color: '#e0f2fe'
+          color: 'var(--text-muted)'
         }}>
           <Camera size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
           <div>
@@ -318,7 +318,7 @@ export const PhoneListeningModal: React.FC<PhoneListeningModalProps> = ({ synth,
             borderRadius: '8px',
             padding: '0.85rem',
             fontSize: '0.75rem',
-            color: '#cbd5e1',
+            color: 'var(--text-muted)',
             whiteSpace: 'pre-wrap',
             wordBreak: 'break-word',
             maxHeight: '220px',

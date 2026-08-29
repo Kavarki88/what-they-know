@@ -103,15 +103,15 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
             // the number of links, not a raw count that implies many leaks.
             const distinct = [...new Set(report.decodedEmailLinks.map(m => m.foundEmail))];
             return (
-              <div style={{ background: '#451a03', border: '1px solid #b45309', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
-                <strong style={{ color: '#fbbf24' }}>Your Email, Hidden Inside Tracking Links</strong>
-                <p style={{ fontSize: '0.85rem', marginTop: '0.25rem', color: '#fef3c7' }}>
+              <div style={{ background: 'var(--surface-3)', border: '1px solid var(--warning)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
+                <strong style={{ color: 'var(--warning)' }}>Your Email, Hidden Inside Tracking Links</strong>
+                <p style={{ fontSize: '0.85rem', marginTop: '0.25rem', color: 'var(--warning)' }}>
                   {distinct.length === 1 ? 'Your address was' : `${distinct.length} addresses were`} found base64-encoded inside <strong>{report.decodedEmailLinks.length}</strong> tracking links — so a click ties the open back to you by name.
                 </p>
                 <div style={{ marginTop: '0.5rem' }}>
                   {distinct.slice(0, 5).map((email, i) => (
                     <div key={i} style={{ fontSize: '0.8rem', wordBreak: 'break-all', marginTop: '0.25rem' }}>
-                      <span style={{ color: '#fbbf24', fontWeight: 700 }}>Unmasked:</span> {email}
+                      <span style={{ color: 'var(--warning)', fontWeight: 700 }}>Unmasked:</span> {email}
                     </div>
                   ))}
                 </div>
@@ -123,7 +123,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
             <strong style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Actual ESP Senders Behind Your Mail (Top {Math.min(report.dkimVendorsRanked.length, 25)} by DKIM):</strong>
             <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {report.dkimVendorsRanked.slice(0, 25).map(([domain, count]) => (
-                <div key={domain} style={{ background: '#1f1f1f', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: '6px', fontSize: '0.85rem' }}>
+                <div key={domain} style={{ background: 'var(--surface-3)', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: '6px', fontSize: '0.85rem' }}>
                   <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{domain}</span>: <span style={{ color: 'var(--text-muted)' }}>{count} emails</span>
                 </div>
               ))}

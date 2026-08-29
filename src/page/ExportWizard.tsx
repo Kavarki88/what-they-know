@@ -287,7 +287,7 @@ export const ExportWizard: React.FC = () => {
 
           <ol style={{ margin: '0 0 1rem', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.7rem', counterReset: 'step' }}>
             {active.steps.map((s, i) => (
-              <li key={i} style={{ display: 'flex', gap: '0.7rem', fontSize: '0.86rem', color: '#dcdcdc', lineHeight: 1.55 }}>
+              <li key={i} style={{ display: 'flex', gap: '0.7rem', fontSize: '0.86rem', color: 'var(--text)', lineHeight: 1.55 }}>
                 <span style={{ flexShrink: 0, width: '1.5rem', height: '1.5rem', borderRadius: '999px', background: 'rgba(114, 173, 214, 0.12)', border: '1px solid rgba(114, 173, 214, 0.4)', color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
                 <span>{s}</span>
               </li>
@@ -340,7 +340,7 @@ export const ExportWizard: React.FC = () => {
             <CheckCircle2 size={18} color="var(--identity)" />
             <span style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text)' }}>Nice — now {active.name} builds your file.</span>
           </div>
-          <p style={{ fontSize: '0.85rem', color: '#dcdcdc', margin: '0 0 1.1rem', lineHeight: 1.55 }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text)', margin: '0 0 1.1rem', lineHeight: 1.55 }}>
             {active.speed.toLowerCase().includes('day')
               ? "This one can take up to a day. You don't have to sit here — grab a way back and we'll be ready when your file is."
               : "This is usually quick. Grab a way back so you don't lose the thread, and see the instant preview below while you wait."}
@@ -367,7 +367,7 @@ export const ExportWizard: React.FC = () => {
             <Eye size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text)' }}>Don't wait empty-handed</div>
-              <div style={{ fontSize: '0.8rem', color: '#e0f2fe', lineHeight: 1.5 }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 See what this page already knows about you — no file needed. <span style={{ color: 'var(--accent)', fontWeight: 600, whiteSpace: 'nowrap' }}>Show me →</span>
               </div>
             </div>

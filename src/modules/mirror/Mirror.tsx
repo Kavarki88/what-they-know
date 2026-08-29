@@ -46,7 +46,7 @@ export const MirrorModule: React.FC = () => {
       {!ipData ? (
         <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '10px', padding: '1.25rem', textAlign: 'center' }}>
           <MapPin size={28} color="var(--accent)" style={{ margin: '0 auto 0.5rem' }} />
-          <p style={{ fontSize: '0.95rem', color: '#e0f2fe', margin: '0 auto 0.85rem', maxWidth: '46ch' }}>
+          <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', margin: '0 auto 0.85rem', maxWidth: '46ch' }}>
             From your connection alone — no login, no permission pop-up — a site can look up your location and internet provider. See what this page can find on you:
           </p>
           <button className="btn" onClick={handleIpLookup} disabled={loadingIp} style={{ fontWeight: 700 }}>
@@ -62,7 +62,7 @@ export const MirrorModule: React.FC = () => {
           {place && (
             <div style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text)', lineHeight: 1.1, marginBottom: '0.35rem' }}>{place}</div>
           )}
-          <p style={{ fontSize: '0.85rem', color: '#e0f2fe', margin: '0 0 0.9rem' }}>
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0 0 0.9rem' }}>
             Your internet provider is <strong>{String(ipData.org || 'unknown').replace(/^AS\d+\s*/, '')}</strong>. Every site you open sees this before you type a single character — it's one of the ways ads follow you from device to device on the same home network.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '0.6rem', borderTop: '1px solid var(--border)', paddingTop: '0.85rem' }}>
@@ -98,17 +98,17 @@ export const MirrorModule: React.FC = () => {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
             <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              <div>CPU cores: <span style={{ color: '#fff' }}>{telemetry.cores}</span></div>
-              <div>Device RAM: <span style={{ color: '#fff' }}>{telemetry.memoryGb ? `${telemetry.memoryGb} GB` : 'Hidden'}</span></div>
-              <div>Screen: <span style={{ color: '#fff' }}>{telemetry.screenResolution} ({telemetry.colorDepth}-bit @ {telemetry.devicePixelRatio}x)</span></div>
-              <div>Timezone: <span style={{ color: '#fff' }}>{telemetry.timezone}</span></div>
-              <div>Graphics: <span style={{ color: '#fff' }}>{telemetry.gpuRenderer || 'WebGL masked'}</span></div>
+              <div>CPU cores: <span style={{ color: 'var(--text)' }}>{telemetry.cores}</span></div>
+              <div>Device RAM: <span style={{ color: 'var(--text)' }}>{telemetry.memoryGb ? `${telemetry.memoryGb} GB` : 'Hidden'}</span></div>
+              <div>Screen: <span style={{ color: 'var(--text)' }}>{telemetry.screenResolution} ({telemetry.colorDepth}-bit @ {telemetry.devicePixelRatio}x)</span></div>
+              <div>Timezone: <span style={{ color: 'var(--text)' }}>{telemetry.timezone}</span></div>
+              <div>Graphics: <span style={{ color: 'var(--text)' }}>{telemetry.gpuRenderer || 'WebGL masked'}</span></div>
             </div>
             <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
               <div>Canvas signature: <code style={{ color: 'var(--accent)' }}>{telemetry.canvasHash}</code></div>
               <div>Audio signature: <code style={{ color: 'var(--accent)' }}>{telemetry.audioHash}</code></div>
-              <div>Platform: <span style={{ color: '#fff' }}>{telemetry.platform}</span></div>
-              <div>Fonts detected: <span style={{ color: '#fff' }}>{telemetry.installedFonts.length}</span></div>
+              <div>Platform: <span style={{ color: 'var(--text)' }}>{telemetry.platform}</span></div>
+              <div>Fonts detected: <span style={{ color: 'var(--text)' }}>{telemetry.installedFonts.length}</span></div>
             </div>
           </div>
         </div>
