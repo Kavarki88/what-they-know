@@ -42,7 +42,6 @@ import {
   Plus,
   Eye,
   MessageSquare,
-  Lock,
   FileText,
   Printer,
   ShieldCheck,
@@ -636,11 +635,11 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             >
               <MapPin size={20} color="var(--accent)" style={{ flexShrink: 0 }} />
               <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
-                From your IP alone, a website already places you in your metro.{' '}
+                An IP lookup can only guess a point on a map.{' '}
                 <strong style={{ color: 'var(--text)' }}>
-                  Your own Google data gets far closer — down to {derivedHome.precision === 'address' ? 'a single street' : derivedHome.precise}.
+                  Your own data knows your routine — the places your week actually orbits{derivedHome.precision === 'address' ? ', down to the street' : ''}.
                 </strong>{' '}
-                <span style={{ color: 'var(--accent)', fontWeight: 600, whiteSpace: 'nowrap' }}>See how precise →</span>
+                <span style={{ color: 'var(--accent)', fontWeight: 600, whiteSpace: 'nowrap' }}>See it →</span>
               </p>
             </div>
           )}
@@ -657,32 +656,24 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             />
           )}
 
-          {/* V4.0 PRIVACY TIER BAR */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--surface-1)', padding: '0.75rem 1rem', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '1.25rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem' }}>
-              <ShieldCheck size={18} color={privacyTier === 'tier1' ? 'var(--success)' : privacyTier === 'tier2' ? 'var(--accent)' : 'var(--accent)'} />
-              <span style={{ color: 'var(--text-muted)' }}>Active Analysis Tier:</span>
-              <strong style={{ color: privacyTier === 'tier1' ? 'var(--success)' : privacyTier === 'tier2' ? 'var(--accent)' : 'var(--accent)' }}>
-                {privacyTier === 'tier1' ? 'Tier 1 — Offline Zero-Egress' : privacyTier === 'tier2' ? 'Tier 2 — Manual AI Prompt Bridge' : 'Tier 3 — Integrated Model Analysis'}
-              </strong>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button
-                className="btn btn-outline"
-                onClick={() => window.print()}
-                title="Renders the full report through your browser's print dialog — save as PDF, entirely locally."
-                style={{ fontSize: '0.78rem', padding: '0.3rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
-              >
-                <Printer size={14} /> Export Report (PDF)
-              </button>
-              <button
-                className="btn btn-outline"
-                onClick={() => setShowTierModal(true)}
-                style={{ fontSize: '0.78rem', padding: '0.3rem 0.65rem' }}
-              >
-                Configure Privacy Tier
-              </button>
-            </div>
+          {/* Utility row — the tier-status label is gone (it didn't gate
+              anything visible and read as noise); just the two useful actions. */}
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginBottom: '1.25rem' }}>
+            <button
+              className="btn btn-outline"
+              onClick={() => window.print()}
+              title="Renders the full report through your browser's print dialog — save as PDF, entirely locally."
+              style={{ fontSize: '0.78rem', padding: '0.3rem 0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+            >
+              <Printer size={14} /> Export Report (PDF)
+            </button>
+            <button
+              className="btn btn-outline"
+              onClick={() => setShowTierModal(true)}
+              style={{ fontSize: '0.78rem', padding: '0.3rem 0.65rem' }}
+            >
+              AI &amp; privacy options
+            </button>
           </div>
 
           {/* THE AHA — the star of the whole tool. Testers reached the "wow"
@@ -1208,21 +1199,30 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
                 </button>
               ) : (
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.6rem' }}>
-                    <MapPin size={16} /> From a metro to a {derivedHome.precision === 'address' ? 'single address' : 'specific suburb'}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: 'var(--identity)', fontWeight: 600, fontSize: '0.72rem', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+                    <MapPin size={14} /> An IP guesses a point. Your data knows your routine.
                   </div>
-                  <p style={{ fontSize: '0.86rem', color: 'var(--text)', lineHeight: 1.6, margin: '0 0 0.6rem' }}>
-                    Your internet connection alone already puts you in your metro area — you saw that at the top of the page.{' '}
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text)', lineHeight: 1.6, margin: '0 0 0.75rem', maxWidth: '62ch' }}>
+                    The IP lookup up top makes a one-time guess at roughly where you are. Your export doesn’t guess — it holds your <strong>pattern of life</strong>: where you orbit week after week, which no IP lookup can ever see.
+                  </p>
+                  {/* The routine — the part an IP lookup can never produce */}
+                  {googleTopPlaces.home.length > 1 && (
+                    <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: '8px', padding: '0.75rem 0.9rem', margin: '0 0 0.6rem' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.64rem', color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.35rem' }}>Your weekly orbit, by lookup count</div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--text)' }}>
+                        {googleTopPlaces.home.slice(0, 5).map(([p, n]) => `${p.split(',')[0]} ×${n}`).join(' · ')}
+                      </div>
+                    </div>
+                  )}
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text)', lineHeight: 1.6, margin: '0 0 0.75rem', maxWidth: '62ch' }}>
                     {derivedHome.precision === 'address' ? (
-                      <>Your Google export goes further: it pins a street-level address in your home area — <strong style={{ color: 'var(--text)' }}>{derivedHome.precise}</strong> — the kind of pinpoint an ad network can geo-target, a whole world tighter than a metro.</>
-                    ) : derivedHome.confidence === 'low' ? (
-                      <>Your Maps history hints at something tighter — your activity leans toward <strong style={{ color: 'var(--text)' }}>{derivedHome.precise}</strong>. It's a softer guess, but it's exactly the kind an ad network makes from the same export.</>
+                      <>And where an IP stops at “roughly here,” your history anchors to an exact point — <strong>{derivedHome.precise}</strong> — sharp enough to geo-target a single block.</>
                     ) : (
-                      <>Your Maps history goes further: your activity centers on <strong style={{ color: 'var(--text)' }}>{derivedHome.precise}</strong>, a specific suburb — far tighter than a metro.</>
+                      <>And where an IP stops at “roughly here,” your history centers on <strong>{derivedHome.precise}</strong> specifically{derivedHome.confidence === 'low' ? ' (a softer read, but exactly the guess an ad network would make)' : ''}.</>
                     )}
                   </p>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
-                    This was worked out and shown to you here, on your device. It was never uploaded, and it's deliberately held out of anything this tool could ever hand to a model. Refresh the page and it's gone.
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: '0 0 0.75rem', maxWidth: '62ch' }}>
+                    Worked out and shown only here, on your device — never uploaded, and deliberately held out of anything this tool could hand to a model. Refresh and it’s gone.
                   </p>
                   <button
                     onClick={() => setShowPreciseHome(false)}
@@ -1237,41 +1237,38 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           )}
 
           {/* 12. LOCATION STATE UX (ON-DEVICE TIMELINE NOTICE) */}
-          {hasGoogle && canPopulate('google', 'locations') && (
+          {/* Only a full card when there's actual GPS data; a there-is-no-data
+              explainer doesn't deserve section billing — slim expander instead. */}
+          {hasGoogle && canPopulate('google', 'locations') && googleLocationState === 'ready' && googleLocations.length > 0 && (
             <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
                 <MapPin size={18} />
                 <span>Your Location History</span>
               </div>
-
-              {googleLocationState === 'on-device' ? (
-                <div style={{ background: 'rgba(234, 179, 8, 0.1)', border: '1px solid rgba(234, 179, 8, 0.3)', borderRadius: '8px', padding: '1rem', marginTop: '0.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--warning)', fontWeight: 700, fontSize: '0.88rem' }}>
-                    <Lock size={16} />
-                    <span>Your location trail is encrypted on your phone</span>
-                  </div>
-                  <p style={{ fontSize: '0.83rem', color: 'var(--warning)', marginTop: '0.4rem', lineHeight: '1.5' }}>
-                    Google moved your Timeline to encrypted storage on your device, so your GPS trail isn't in this cloud export — a good privacy default.
-                  </p>
-                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
-                    To include it: on your phone, open <strong>Settings → Location → Location Services → Timeline → Export Timeline Data</strong>, then drop that file here.
-                  </p>
-                </div>
-              ) : googleLocationState === 'ready' && googleLocations.length > 0 ? (
-                <>
-                  <p style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text)', margin: '0.4rem 0' }}>
-                    {googleLocations.length.toLocaleString()} <span style={{ fontSize: '0.9rem', fontWeight: 400, color: 'var(--text-muted)' }}>location points recorded</span>
-                  </p>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    A timeline of where you've physically been, from Google Location History.
-                  </p>
-                </>
-              ) : (
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
-                  This export doesn't include your location history — it was either turned off, or not selected when you created the Takeout.
-                </p>
-              )}
+              <p style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--text)', margin: '0.4rem 0' }}>
+                {googleLocations.length.toLocaleString()} <span style={{ fontSize: '0.9rem', fontWeight: 400, color: 'var(--text-muted)' }}>location points recorded</span>
+              </p>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                A timeline of where you've physically been, from Google Location History.
+              </p>
             </div>
+          )}
+          {hasGoogle && canPopulate('google', 'locations') && !(googleLocationState === 'ready' && googleLocations.length > 0) && (
+            <details style={{ marginBottom: '1.5rem', background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '10px', padding: '0.7rem 1rem' }}>
+              <summary style={{ cursor: 'pointer', fontSize: '0.82rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <MapPin size={14} color="var(--text-faint)" />
+                {googleLocationState === 'on-device'
+                  ? 'No GPS trail in this export — it’s encrypted on your phone (a good default). How to include it →'
+                  : 'No GPS trail in this export — location history was off or not selected. Details →'}
+              </summary>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: '0.6rem 0 0', lineHeight: 1.55 }}>
+                {googleLocationState === 'on-device' ? (
+                  <>Google moved your Timeline to encrypted storage on your device, so it isn’t in the cloud export. To include it: on your phone, open <strong style={{ color: 'var(--text)' }}>Settings → Location → Location Services → Timeline → Export Timeline Data</strong>, then drop that file here.</>
+                ) : (
+                  <>Either location history is turned off for your account, or it wasn’t selected when you created the Takeout. Everything else on this page works without it.</>
+                )}
+              </p>
+            </details>
           )}
 
           {/* 13. META PROFILE INFERENCES */}
