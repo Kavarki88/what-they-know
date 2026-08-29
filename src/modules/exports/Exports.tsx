@@ -920,23 +920,23 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
           {/* 4. CROSS-SOURCE FUSED PERSONA */}
           {fusedResult && (
             <div id="section-persona" style={{
-              background: 'rgba(114, 173, 214, 0.07)',
-              border: '1px solid rgba(114, 173, 214, 0.5)',
+              background: 'rgba(131, 190, 151, 0.05)',
+              border: '1px solid rgba(131, 190, 151, 0.22)',
               borderRadius: '12px',
-              padding: '1.5rem',
-              marginBottom: '1.5rem',
+              padding: '1.75rem 1.9rem',
+              marginBottom: '2rem',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, fontSize: '0.95rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
-                <Merge size={18} />
-                <span>Unified Cross-Source Profile (Meta Demographics + Google Behavior)</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-mono)', color: 'var(--identity)', fontWeight: 600, fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+                <Merge size={14} />
+                <span>Unified profile · Meta demographics + Google behavior</span>
               </div>
-              <p style={{ fontSize: '1.15rem', lineHeight: '1.6', fontWeight: 600, color: 'var(--text)' }}>
-                "{fusedResult.unifiedPersona}"
+              <p style={{ fontFamily: 'var(--font-display)', fontOpticalSizing: 'auto' as React.CSSProperties['fontOpticalSizing'], fontSize: '1.2rem', lineHeight: 1.5, fontWeight: 420, color: 'var(--text)', maxWidth: '42rem', margin: 0 }}>
+                “{fusedResult.unifiedPersona}”
               </p>
 
               {fusedResult.corroborations.length > 0 && (
-                <div style={{ marginTop: '0.85rem', background: 'var(--surface-1)', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+                <div style={{ marginTop: '1.1rem', background: 'var(--surface-1)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', fontWeight: 600, color: 'var(--identity)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>
                     ✅ Cross-Confirmed Traits ({fusedResult.corroborations.length}):
                   </div>
                   {fusedResult.corroborations.map((c, i) => (
