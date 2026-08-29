@@ -1,0 +1,11 @@
+# Static deploy config for Netlify. (Cloudflare Pages uses the same build
+# command "npm run build" and publish directory "dist" — set those in its
+# dashboard; both hosts read the cache/security rules from public/_headers,
+# which Vite copies to dist/_headers at build time.)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

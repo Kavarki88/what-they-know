@@ -1,0 +1,27 @@
+node_modules/
+dist/
+
+# Real user data exports live at the repo root for local testing.
+# They contain personal data and must NEVER be committed.
+*.zip
+*.mbox
+*.tgz
+
+.DS_Store
+Thumbs.db
+redteam-report.local.md
+
+# API keys / secrets — never commit
+apikey.txt
+*.key
+*.pem
+.env
+.env.*
+New Text Document.txt
+
+# Catch-all for anything local-only (test data, scratch scripts, diagnostics).
+# Belt-and-suspenders before the repo goes public.
+*.local.*
+
+# Screenshot output — renders real personal data
+shots/

@@ -1,0 +1,8 @@
+# Enables the "Sponsor" button on the GitHub repo.
+# The button appears once GitHub Sponsors approves the account.
+github: Kavarki88
+
+# Add more if you set them up (delete if unused):
+# ko_fi: your-kofi-handle
+# buy_me_a_coffee: your-handle
+# custom: ['https://example.com/donate']
