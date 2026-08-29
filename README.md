@@ -69,7 +69,7 @@ Found a way to break the zero-egress or scrub guarantees? Please report it priva
 
 ## Support
 
-This is a free, open-source project. If it's useful to you, you can support its development via [GitHub Sponsors](https://github.com/sponsors/Kavarki88). There is no paid tier and no paywall — support is entirely voluntary.
+This is a free, open-source project. If it's useful to you, you can support its development on [Ko-fi](https://ko-fi.com/benreed85184) or via [GitHub Sponsors](https://github.com/sponsors/Kavarki88). There is no paid tier and no paywall — support is entirely voluntary.
 
 ## License
 

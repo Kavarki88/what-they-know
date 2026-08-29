@@ -72,7 +72,7 @@ export const App: React.FC = () => {
         </div>
         <div style={{ marginTop: '0.6rem', fontSize: '0.8rem' }}>
           <a
-            href="https://github.com/sponsors/Kavarki88"
+            href="https://ko-fi.com/benreed85184"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
