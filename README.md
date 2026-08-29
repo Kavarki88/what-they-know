@@ -2,6 +2,8 @@
 
 **See what ad networks can infer about you — from your own data, analyzed entirely in your browser. Nothing is uploaded.**
 
+### → Try it live at **[notlistening.app](https://notlistening.app)**
+
 Drop your own Google (Takeout) or Meta (Instagram/Facebook) data export, and this tool reconstructs — right on your device — the kind of profile an advertiser builds from it: who you look like, what you're planning, the ads you're about to see, how much personal data your searches expose, and why your phone *feels* like it's listening (it isn't — here's the real explanation).
 
 It's a privacy-education tool. The point isn't to scare you; it's to show you, concretely and calmly, what's *inferable* from data you already have — and to prove how much of that never needs to leave your machine.
