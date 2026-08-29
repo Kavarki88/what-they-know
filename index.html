@@ -27,13 +27,20 @@
       :root {
         color-scheme: dark;
 
-        /* Layered near-blacks — a cool charcoal ladder, deliberately not #000. */
-        --bg: #0c0d10;
-        --surface-1: #131519;
-        --card-bg: #181b21;
-        --surface-3: #20242b;
-        --border: #262a32;
-        --border-strong: #343b46;
+        /* Elevation ladder — four distinct layers, each perceptibly above the
+           last, so structure is legible by VALUE alone (borders assist, they
+           don't carry):
+             Layer 0  --bg         page background (deepest)
+             Layer 1  --card-bg    section cards
+             Layer 2  --surface-1  inner zones, inputs, drop zones (lifted)
+             Layer 3  --surface-3  hover / active lift                       */
+        --bg: #0a0b0d;
+        --card-bg: #14161a;
+        --surface-1: #1c1f24;
+        --surface-3: #24282e;
+        /* Borders soften to accents now that value separation does the work. */
+        --border: rgba(255, 255, 255, 0.07);
+        --border-strong: rgba(255, 255, 255, 0.14);
 
         /* Warm-neutral text (a paper feel, not clinical blue-white). */
         --text: #ECE9E2;
@@ -86,6 +93,18 @@
         border-radius: 10px;
         padding: 1.5rem;
         margin-bottom: 1.5rem;
+        /* one light source from above — a 1px top-edge highlight reads as
+           crafted depth without a heavy shadow */
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+      /* The page's PRIMARY action (the export analyzer) — the one card that
+         gets a real shadow and extra presence. Primary through presence and
+         space, not decoration. */
+      .card--primary {
+        padding: 2rem;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.05),
+          0 16px 40px -16px rgba(0, 0, 0, 0.55);
       }
       @keyframes spin { to { transform: rotate(360deg); } }
       .spin { animation: spin 1.2s linear infinite; }
@@ -120,9 +139,10 @@
         border: 1px solid var(--border);
       }
       .drop-zone {
-        border: 1px dashed var(--border-strong);
+        /* faint parchment tint on the dashed edge — the eye's landing spot */
+        border: 1px dashed rgba(231, 226, 212, 0.25);
         border-radius: 10px;
-        padding: 2.5rem 1rem;
+        padding: 2.75rem 1rem;
         text-align: center;
         cursor: pointer;
         transition: border-color 0.2s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.2s cubic-bezier(0.32, 0.72, 0, 1);

@@ -12,6 +12,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
   const [parsing, setParsing] = useState(false);
   const [report, setReport] = useState<InboxAnalysisReport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File) => {
@@ -43,14 +44,33 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
     };
   };
 
+  // Tertiary feature (few visitors have an .mbox handy): collapsed by default
+  // behind a slim expander so it doesn't share billing with the primary export
+  // flow. Stays open once there's activity.
+  if (!expanded && !parsing && !report) {
+    return (
+      <button
+        onClick={() => setExpanded(true)}
+        className="btn btn-outline"
+        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontSize: '0.85rem', padding: '0.8rem', marginBottom: '1.5rem', color: 'var(--text-muted)' }}
+      >
+        <Mail size={15} color="var(--identity)" />
+        Also: scan your email for hidden trackers →
+      </button>
+    );
+  }
+
   return (
     <div className="card">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-        <Mail color="var(--success)" size={24} />
-        <h2 style={{ fontSize: '1.25rem' }}>See the Hidden Trackers in Your Email</h2>
+        <Mail color="var(--success)" size={22} />
+        <h2 style={{ fontSize: '1.2rem' }}>The Hidden Trackers in Your Email</h2>
       </div>
-      <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-        Drop your <code>.mbox</code> file exported from Google Takeout. The parser extracts behind-the-scenes email service providers (ESPs) via DKIM signatures, counts 1x1 surveillance pixels, and unmasks recipient emails hidden in tracking links.
+      <p style={{ color: 'var(--text-muted)', marginBottom: '0.5rem', maxWidth: '62ch', lineHeight: 1.55 }}>
+        Drop the <code>.mbox</code> file from your Google Takeout and see what's really riding along in your inbox — who's actually sending your mail, the invisible pixels that watch when you open it, and your own email address smuggled inside tracking links.
+      </p>
+      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-faint)', marginBottom: '1.25rem' }}>
+        how: DKIM signatures reveal the real sender · 1×1 pixels counted · tracking-link payloads decoded — all on your device
       </p>
 
       <div
@@ -69,8 +89,8 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
           style={{ display: 'none' }}
           onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])}
         />
-        <Mail size={36} color="var(--success)" style={{ margin: '0 auto 0.5rem auto' }} />
-        <div>{parsing ? 'Parsing RFC822 headers in worker stream...' : 'Click or drop .mbox file here'}</div>
+        <Mail size={34} color="var(--success)" style={{ margin: '0 auto 0.5rem auto' }} />
+        <div>{parsing ? 'Reading your inbox right here — nothing is uploading…' : 'Click or drop your .mbox file here'}</div>
       </div>
 
       {error && <p style={{ color: 'var(--danger)', marginTop: '1rem' }}>{error}</p>}
@@ -120,7 +140,7 @@ export const InboxModule: React.FC<InboxModuleProps> = ({ onReport }) => {
           })()}
 
           <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border)' }}>
-            <strong style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Actual ESP Senders Behind Your Mail (Top {Math.min(report.dkimVendorsRanked.length, 25)} by DKIM):</strong>
+            <strong style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>Who’s Really Sending Your Mail (top {Math.min(report.dkimVendorsRanked.length, 25)}):</strong>
             <div style={{ marginTop: '0.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {report.dkimVendorsRanked.slice(0, 25).map(([domain, count]) => (
                 <div key={domain} style={{ background: 'var(--surface-3)', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: '6px', fontSize: '0.85rem' }}>

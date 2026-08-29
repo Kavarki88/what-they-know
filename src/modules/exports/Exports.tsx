@@ -447,7 +447,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
         `"${metaPersonaText}"\n\n` +
         `• Fused Data Across ${archives.length} Archive${archives.length > 1 ? 's' : ''}\n` +
         (hasMeta ? `• ${dedupedMetaAdvertisers.length} Advertisers Uploaded My Contact Info\n` : '') +
-        `\nAudited 100% locally with zero backend telemetry.`;
+        `\nWorked out entirely on my own device — nothing uploaded. (Not Listening · notlistening.app)`;
     }
 
     if (text) {
@@ -472,13 +472,13 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
   const ytListenedList = filterTuples(showAllTimeYt ? googleYtInsights.allTimeListened : googleYtInsights.listened);
 
   return (
-    <div className="card">
+    <div className="card card--primary">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
         <FolderArchive color="var(--accent)" size={24} />
-        <h2 style={{ fontSize: '1.25rem' }}>Analyze Your Google or Meta Export</h2>
+        <h2 style={{ fontSize: '1.35rem' }}>Analyze Your Google or Meta Export</h2>
       </div>
-      <p style={{ color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-        Drop one or multiple Instagram, Facebook, or Google Takeout <code>.zip</code> archives below. Files are identified and cross-referenced <strong>100% locally in Web Workers</strong>.
+      <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem', maxWidth: '62ch', lineHeight: 1.55 }}>
+        Drop one or more Instagram, Facebook, or Google Takeout <code>.zip</code> archives below. Everything is read and cross-referenced <strong style={{ color: 'var(--text)', fontWeight: 500 }}>right here on your device</strong> — nothing is uploaded.
       </p>
 
       {/* Drop Zone */}
@@ -1017,7 +1017,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             <div id="section-traits" style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ marginBottom: '0.75rem' }}>
                 <strong style={{ fontSize: '1rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <UserCheck size={18} /> Evidence-Backed Self-Inferences ({googleInferences.filter(inferenceMatchesSearch).length})
+                  <UserCheck size={18} /> What Your Activity Says You’re Into ({googleInferences.filter(inferenceMatchesSearch).length})
                 </strong>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                   Determined by local keyword analysis over your search, video, and map activity. Click "Show Receipts" to view exact evidence sorted newest-first.
@@ -1072,7 +1072,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent)', fontWeight: 700, fontSize: '0.95rem' }}>
                   <ShieldCheck size={18} />
-                  <span>Local PII Privacy Callout ({totalPiiItems} Discovered Identifiers)</span>
+                  <span>Personal Details Sitting in Your History ({totalPiiItems.toLocaleString()} found)</span>
                 </div>
                 <button
                   className="btn btn-outline"
@@ -1111,7 +1111,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--exposure)', fontWeight: 700, fontSize: '0.95rem' }}>
                   <Tv size={18} />
-                  <span>YouTube Telemetry Insights ({showAllTimeYt ? 'All-Time' : 'Last 90 Days'})</span>
+                  <span>What You’ve Been Watching ({showAllTimeYt ? 'All-Time' : 'Last 90 Days'})</span>
                 </div>
                 <button
                   className="btn btn-outline"
@@ -1164,7 +1164,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ marginBottom: '0.75rem' }}>
                 <strong style={{ fontSize: '0.95rem', color: 'var(--identity)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Compass size={18} /> Places Looked Up Away From Home (Maps Outliers)
+                  <Compass size={18} /> Places You Looked Up Away From Home
                 </strong>
                 <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                   Specific searched destinations and directions away from your home metro.
@@ -1241,7 +1241,7 @@ export const ExportsModule: React.FC<ExportsModuleProps> = ({ inboxReport = null
             <div style={{ background: 'var(--card-bg)', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.25rem', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--identity)', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>
                 <MapPin size={18} />
-                <span>Google Location History (GPS Trajectory Trail)</span>
+                <span>Your Location History</span>
               </div>
 
               {googleLocationState === 'on-device' ? (
