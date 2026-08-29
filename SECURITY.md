@@ -9,7 +9,7 @@ If you find a way to break either of these — an unexpected outbound request, a
 
 ## Reporting
 
-Please **do not** open a public issue for a security vulnerability. Instead, use **GitHub's private "Report a vulnerability"** flow (Security tab → Report a vulnerability), or email **[FILL IN — your contact email]**.
+Please **do not** open a public issue for a security vulnerability. Instead, use **GitHub's private "Report a vulnerability"** flow (Security tab → Report a vulnerability), or email **benreed1088@gmail.com**.
 
 Please include: what you found, how to reproduce it, and (if relevant) what data could be exposed. We'll acknowledge as quickly as we can.
 
